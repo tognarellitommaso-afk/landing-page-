@@ -1,0 +1,731 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ricontatta – Nessun preventivo resta senza risposta</title>
+<meta name="description" content="Ti dice chi ricontattare oggi e ti prepara il messaggio su WhatsApp, Instagram ed email. Per agenzie e consulenti di viaggio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F6F3}
+a{color:#0E6B5C}a:hover{color:#0A5246}
+input,select,button{font-family:inherit}
+.row-d:empty{display:none}
+input:focus,select:focus,button:focus-visible{outline:3px solid #9FD6CA;outline-offset:1px}
+.cmp{border-collapse:separate;border-spacing:0;overflow:clip;border:1px solid #DDE2DE;border-radius:16px;background:#FFFFFF}
+.cmp th,.cmp td{border-bottom:1px solid #E4E8E5;padding:16px 20px;text-align:left;vertical-align:top;font-size:16px;line-height:1.45}
+.cmp tbody tr:last-child th,.cmp tbody tr:last-child td{border-bottom:0}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script type="text/template" id="tpl">
+<div lang="{{ lang }}" style="font-family: Inter, system-ui, sans-serif; color: #13211C; background: #F5F6F3; width: 100%; min-height: 100vh">
+
+<header style="max-width: 1120px; margin: 0 auto; padding: 24px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
+<div style="display: flex; align-items: center; gap: 10px">
+<div style="flex: none; width: 36px; height: 36px; border-radius: 10px; background: {{accent}}; display: flex; align-items: center; justify-content: center">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 1 1-3.2-6.4"></path><path d="M21 4v5h-5"></path></svg>
+</div>
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 22px">Ricontatta</span>
+</div>
+<nav style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center">
+<div style="display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 6px 0 12px; border-radius: 999px; border: 1px solid #A9B5B0; background: #FFFFFF">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3E4C47" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18"></path><path d="M12 3a14 14 0 0 1 0 18"></path><path d="M12 3a14 14 0 0 0 0 18"></path></svg>
+<select id="lingua" aria-label="{{ t.langLabel }}" value="{{ lang }}" onChange="{{ setLang }}" style="min-height: 40px; border: 0; background: transparent; font-size: 15px; font-weight: 600; color: #13211C; cursor: pointer"><option value="it">Italiano</option><option value="en">English</option><option value="es">Español</option><option value="de">Deutsch</option></select>
+</div>
+<a href="#funzioni" style="font-weight: 500; font-size: 15px">{{ t.navFun }}</a>
+<a href="#ricontatta" style="font-weight: 500; font-size: 15px">Ricontatta</a>
+<a href="#offerte" style="font-weight: 500; font-size: 15px">{{ t.navPrezzi }}</a>
+<a href="#confronto" style="font-weight: 500; font-size: 15px">{{ t.navConf }}</a>
+<a href="#faq" style="font-weight: 500; font-size: 15px">FAQ</a>
+<a href="#iscriviti" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; background: #13211C; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 15px">{{ t.navCta }}</a>
+</nav>
+</header>
+
+<section style="max-width: 1120px; margin: 0 auto; padding: 48px 24px 80px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 56px; line-height: 1.04; letter-spacing: -0.02em">{{ t.h1 }}</h1>
+<p style="margin: 0; font-size: 21px; font-weight: 600; line-height: 1.45; color: #0B4F44">{{ t.tagline }}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<sc-for list="{{ t.chips }}" as="chip" hint-placeholder-count="3"><span style="padding: 8px 14px; border-radius: 999px; background: #DCEDE8; font-size: 15px; font-weight: 600; color: #0B4F44">{{ chip }}</span></sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center">
+<a href="#iscriviti" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; border-radius: 999px; background: {{accent}}; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 17px">{{ t.ctaFounder }}</a>
+<a href="#offerte" style="font-size: 16px; font-weight: 500">{{ t.ctaPrices }}</a>
+</div>
+</div>
+<div style="flex: 1 1 380px; min-width: 0; background: #FFFFFF; border: 1px solid #DDE2DE; border-radius: 20px; padding: 24px; box-shadow: 0 24px 48px -28px rgba(19,33,28,0.35); display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px">
+<p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 20px">{{ t.cardTitle }}</p>
+<p style="margin: 0; font-size: 14px; color: #55635E">{{ t.example }}</p>
+</div>
+<sc-for list="{{ t.rows }}" as="row" hint-placeholder-count="3">
+<div style="display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border-radius: 12px; background: #F5F6F3">
+<div style="display: flex; justify-content: space-between; gap: 12px"><span style="font-weight: 600">{{ row.n }}</span><span style="font-size: 13px; font-weight: 600; color: {{ row.c }}; text-align: right">{{ row.s }}</span></div>
+<span class="row-d" style="font-size: 14px; color: #55635E">{{ row.d }}</span>
+</div>
+</sc-for>
+<div style="padding: 16px; border-radius: 12px; border: 1px dashed #9FB8B0; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; font-weight: 600; color: #0E6B5C">{{ t.msgLabel }}</span>
+<span style="font-size: 15px; line-height: 1.5">{{ t.msg }}</span>
+</div>
+</div>
+</section>
+
+<section id="funzioni" style="background: #13211C; color: #F5F6F3">
+<div style="max-width: 1120px; margin: 0 auto; padding: 88px 24px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 16px; max-width: 760px">
+<h2 style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #9FD6CA">{{ t.navFun }}</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #C9D3CF">{{ t.fSub }}</p>
+</div>
+<p style="margin: 0; font-size: 15px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #9FD6CA">{{ t.fLaunch }}</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px">
+<sc-for list="{{ t.launch }}" as="f" hint-placeholder-count="2"><div style="padding: 24px; border-radius: 16px; background: #1D2E28; display: flex; flex-direction: column; gap: 10px"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 21px; font-weight: 600">{{ f.t }}</p><p style="margin: 0; font-size: 16px; line-height: 1.55; color: #C9D3CF">{{ f.d }}</p></div></sc-for>
+</div>
+<p style="margin: 8px 0 0; font-size: 15px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #F2C49B">{{ t.fSoon }}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<sc-for list="{{ t.soon }}" as="s" hint-placeholder-count="10"><span style="padding: 10px 16px; border-radius: 999px; border: 1px solid #3A4E47; font-size: 16px; color: #E3EAE7">{{ s }}</span></sc-for>
+</div>
+</div>
+</section>
+
+<section id="ricontatta" style="max-width: 1120px; margin: 0 auto; padding: 88px 24px 0; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 16px; max-width: 760px">
+<p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #0E6B5C">{{ t.rEyebrow }}</p>
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 44px; line-height: 1.1">{{ t.h1 }}</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #3E4C47">{{ t.rSub }}</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 24px">
+<sc-for list="{{ t.steps }}" as="st" hint-placeholder-count="3">
+<div style="flex: 1 1 280px; min-width: 0; padding: 28px; border-radius: 16px; background: #FFFFFF; border: 1px solid #DDE2DE; display: flex; flex-direction: column; gap: 12px">
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 40px; font-weight: 700; color: {{accent}}">{{ st.n }}</span>
+<p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 600">{{ st.t }}</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #3E4C47">{{ st.d }}</p>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section id="offerte" style="max-width: 1120px; margin: 0 auto; padding: 88px 24px 48px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-end; justify-content: space-between">
+<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #0E6B5C">{{ t.navPrezzi }}</p>
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 44px; line-height: 1.1">{{ t.pTitle }}</h2>
+</div>
+<div role="group" aria-label="{{ t.billing }}" style="display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: #E7ECE8">
+<button type="button" aria-pressed="{{ isMonthly }}" onClick="{{ pickMonthly }}" style="min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; font-size: 15px; font-weight: 600; cursor: pointer; background: {{ monthlyBg }}; color: {{ monthlyFg }}">{{ t.monthly }}</button>
+<button type="button" aria-pressed="{{ isAnnual }}" onClick="{{ pickAnnual }}" style="min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; font-size: 15px; font-weight: 600; cursor: pointer; background: {{ annualBg }}; color: {{ annualFg }}">{{ t.annual }}</button>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch">
+<div style="flex: 1 1 400px; min-width: 0; padding: 32px; border-radius: 20px; background: #FFFFFF; border: 1px solid #DDE2DE; display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; font-weight: 600">{{ t.consName }}</p>
+<p style="margin: 0; font-size: 16px; color: #3E4C47">{{ t.consFor }}</p>
+<div role="group" aria-label="{{ t.usersLabel }}" style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap"><span style="font-size: 15px; font-weight: 600">{{ t.usersLabel }}</span><div style="display: flex; gap: 6px"><sc-for list="{{ userOpts }}" as="u" hint-placeholder-count="4"><button type="button" aria-pressed="{{ u.pressed }}" onClick="{{ u.pick }}" style="min-width: 44px; min-height: 44px; border-radius: 12px; border: 1px solid #13211C; font-size: 16px; font-weight: 600; cursor: pointer; background: {{ u.bg }}; color: {{ u.fg }}">{{ u.n }}</button></sc-for></div></div>
+<p style="margin: 0; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap"><span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 56px; font-weight: 700; line-height: 1">{{ consPrice }}</span><span style="font-size: 17px; color: #3E4C47">{{ period }}</span></p>
+<p style="margin: 0; font-size: 15px; color: #55635E">{{ consNote }}</p>
+<ul style="margin: 0; padding: 0 0 0 20px; display: flex; flex-direction: column; gap: 8px; font-size: 16px; line-height: 1.45">
+<sc-for list="{{ consList }}" as="li" hint-placeholder-count="5"><li>{{ li }}</li></sc-for>
+</ul>
+<a href="#iscriviti" style="margin-top: auto; display: inline-flex; justify-content: center; align-items: center; min-height: 52px; border-radius: 999px; border: 2px solid #13211C; color: #13211C; text-decoration: none; font-weight: 600; font-size: 17px">{{ t.navCta }}</a>
+</div>
+<div style="flex: 1 1 400px; min-width: 0; padding: 32px; border-radius: 20px; background: #FFFFFF; border: 2px solid {{accent}}; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
+<p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; font-weight: 600">{{ t.agName }}</p>
+<span style="padding: 6px 12px; border-radius: 999px; background: {{accent}}; color: #FFFFFF; font-size: 14px; font-weight: 600">{{ t.agBadge }}</span>
+</div>
+<p style="margin: 0; font-size: 16px; color: #3E4C47">{{ t.agFor }}</p>
+<p style="margin: 0; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap"><span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 56px; font-weight: 700; line-height: 1">{{ agPrice }}</span><span style="font-size: 17px; color: #3E4C47">{{ period }}</span></p>
+<p style="margin: 0; font-size: 15px; color: #55635E">{{ agNote }}</p>
+<ul style="margin: 0; padding: 0 0 0 20px; display: flex; flex-direction: column; gap: 8px; font-size: 16px; line-height: 1.45">
+<sc-for list="{{ t.agList }}" as="li" hint-placeholder-count="3"><li>{{ li }}</li></sc-for>
+</ul>
+<a href="#iscriviti" style="margin-top: auto; display: inline-flex; justify-content: center; align-items: center; min-height: 52px; border-radius: 999px; background: {{accent}}; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 17px">{{ t.ctaFounder }}</a>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<sc-for list="{{ t.guar }}" as="g" hint-placeholder-count="3"><div style="flex: 1 1 240px; min-width: 0; padding: 20px; border-radius: 14px; border: 1px solid #DDE2DE; background: #FFFFFF; display: flex; flex-direction: column; gap: 4px"><span style="font-weight: 600; font-size: 17px">{{ g.t }}</span><span style="font-size: 15px; color: #55635E">{{ g.d }}</span></div></sc-for>
+</div>
+<p style="margin: 0; font-size: 14px; color: #55635E">{{ t.vat }}</p>
+</section>
+
+<section style="max-width: 1120px; margin: 0 auto; padding: 0 24px 88px">
+<div style="padding: 40px; border-radius: 24px; background: {{accent}}; color: #FFFFFF; display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between">
+<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #CDEBE3">{{ t.foEyebrow }}</p>
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 36px; line-height: 1.15">{{ t.foTitle }}</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.55; color: #E3F2EE">{{ t.foSub }}</p>
+</div>
+<a href="#iscriviti" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; border-radius: 999px; background: #FFFFFF; color: #0B4F44; text-decoration: none; font-weight: 600; font-size: 17px">{{ t.foCta }}</a>
+</div>
+</section>
+
+<section id="confronto" style="background: #FFFFFF; border-top: 1px solid #E4E8E5; border-bottom: 1px solid #E4E8E5">
+<div style="max-width: 1120px; margin: 0 auto; padding: 88px 24px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 16px; max-width: 760px">
+<p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #0E6B5C">{{ t.navConf }}</p>
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 44px; line-height: 1.1">{{ t.cTitle }}</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #3E4C47">{{ t.cSub }}</p>
+</div>
+<div style="overflow-x: auto">
+<table class="cmp" style="width: 100%; min-width: 640px">
+<thead>
+<tr><th scope="col" style="width: 34%; background: #F5F6F3; font-size: 15px; color: #3E4C47">{{ t.th0 }}</th><th scope="col" style="width: 33%; background: #DCEDE8; font-size: 17px; color: #0B4F44">Ricontatta</th><th scope="col" style="width: 33%; background: #F5F6F3; font-size: 17px">{{ t.th2 }}</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row" style="font-weight: 600">{{ t.c.r1.k }}</th><td style="background: #F2F8F6; font-weight: 600">{{ t.c.r1.u }}</td><td>{{ t.c.r1.o }}</td></tr>
+<tr><th scope="row" style="font-weight: 600">{{ t.c.r2.k }}</th><td style="background: #F2F8F6; font-weight: 600">{{ t.c.r2.u }}</td><td>{{ t.c.r2.o }}</td></tr>
+<tr><th scope="row" style="font-weight: 600">{{ t.c.r3.k }}</th><td style="background: #F2F8F6; font-weight: 600">{{ t.c.r3.u }}</td><td>{{ t.c.r3.o }}</td></tr>
+<tr><th scope="row" style="font-weight: 600">{{ t.c.r6.k }}</th><td style="background: #F2F8F6; font-weight: 600">{{ t.c.r6.u }}</td><td>{{ t.c.r6.o }}</td></tr>
+<tr><th scope="row" style="font-weight: 600">{{ t.c.r7.k }}</th><td style="background: #F2F8F6; font-weight: 600">{{ t.c.r7.u }}</td><td>{{ t.c.r7.o }}</td></tr>
+<tr><th scope="row" style="font-weight: 600">{{ t.c.r8.k }}</th><td style="background: #F2F8F6; font-weight: 600">{{ t.c.r8.u }}</td><td>{{ t.c.r8.o }}</td></tr>
+</tbody>
+</table>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #55635E">{{ t.cNote }}</p>
+</div>
+</section>
+
+<section style="max-width: 1120px; margin: 0 auto; padding: 88px 24px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+<div style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #0E6B5C">{{ t.kEyebrow }}</p>
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 44px; line-height: 1.1">{{ t.kTitle }}</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #3E4C47">{{ t.kSub }}</p>
+</div>
+<div style="flex: 1 1 440px; min-width: 0; padding: 32px; border-radius: 20px; background: #FFFFFF; border: 1px solid #DDE2DE; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="recuperi" style="font-size: 15px; font-weight: 600">{{ t.kL1 }}</label><input id="recuperi" type="number" min="0" step="1" value="{{ recovered }}" onChange="{{ setRecovered }}" style="min-height: 48px; padding: 0 14px; border-radius: 10px; border: 1px solid #A9B5B0; font-size: 16px"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="commissione" style="font-size: 15px; font-weight: 600">{{ t.kL2 }}</label><input id="commissione" type="number" min="0" step="10" placeholder="{{ t.kPh }}" value="{{ commission }}" onChange="{{ setCommission }}" style="min-height: 48px; padding: 0 14px; border-radius: 10px; border: 1px solid #A9B5B0; font-size: 16px"></div>
+<div role="status" style="padding: 20px; border-radius: 14px; background: #F2F8F6; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 15px; color: #3E4C47">{{ calcLabel }}</span>
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 36px; font-weight: 700; color: #0B4F44">{{ calcValue }}</span>
+<span style="font-size: 15px; color: #3E4C47">{{ calcNote }}</span>
+</div>
+</div>
+</section>
+
+<section id="iscriviti" style="background: #E7ECE8">
+<div style="max-width: 1120px; margin: 0 auto; padding: 88px 24px; display: flex; flex-wrap: wrap; gap: 48px">
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #0E6B5C">{{ t.wEyebrow }}</p>
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 44px; line-height: 1.1">{{ t.wTitle }}</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #3E4C47">{{ t.wSub }}</p>
+</div>
+<div style="flex: 1 1 440px; min-width: 0; padding: 32px; border-radius: 20px; background: #FFFFFF; border: 1px solid #DDE2DE">
+<sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+<form onSubmit="{{ submit }}" style="display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="nome" style="font-size: 15px; font-weight: 600">{{ t.wName }}</label><input id="nome" name="nome" type="text" required="required" autocomplete="given-name" style="min-height: 48px; padding: 0 14px; border-radius: 10px; border: 1px solid #A9B5B0; font-size: 16px"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="email" style="font-size: 15px; font-weight: 600">{{ t.wEmail }}</label><input id="email" name="email" type="email" required="required" autocomplete="email" style="min-height: 48px; padding: 0 14px; border-radius: 10px; border: 1px solid #A9B5B0; font-size: 16px"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="agenzia" style="font-size: 15px; font-weight: 600">{{ t.wAgency }}</label><input id="agenzia" name="agenzia" type="text" autocomplete="organization" style="min-height: 48px; padding: 0 14px; border-radius: 10px; border: 1px solid #A9B5B0; font-size: 16px"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="canale" style="font-size: 15px; font-weight: 600">{{ t.wChannel }}</label><select id="canale" name="canale" required="required" style="min-height: 48px; padding: 0 12px; border-radius: 10px; border: 1px solid #A9B5B0; font-size: 16px; background: #FFFFFF"><option value="">{{ t.wChoose }}</option><option value="whatsapp">WhatsApp</option><option value="instagram">Instagram</option><option value="email">{{ t.wEmail }}</option><option value="telefono">{{ t.wPhone }}</option></select></div>
+<div style="display: flex; gap: 10px; align-items: flex-start"><input id="privacy" name="privacy" type="checkbox" required="required" style="width: 20px; height: 20px; margin: 2px 0 0; flex: none"><label for="privacy" style="font-size: 14px; line-height: 1.5; color: #3E4C47">{{ t.wPriv1 }}<a href="privacy.html?lang={{ lang }}" target="_blank" rel="noopener">{{ t.privacy }}</a>{{ t.wPriv2 }}</label></div>
+<div aria-hidden="true" style="position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden"><label for="sito_web">Sito web</label><input id="sito_web" name="sito_web" type="text" tabindex="-1" autocomplete="off"></div>
+<div role="alert" style="display: {{ errDisplay }}; padding: 12px 14px; border-radius: 10px; background: #FBEDEB; color: #A3261B; font-size: 15px; line-height: 1.5">{{ errText }}</div>
+<button type="submit" aria-disabled="{{ sending }}" style="min-height: 52px; border: 0; border-radius: 999px; background: {{accent}}; color: #FFFFFF; font-weight: 600; font-size: 17px; cursor: {{ btnCursor }}; opacity: {{ btnOpacity }}">{{ btnLabel }}</button>
+</form>
+</sc-if>
+<sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+<div role="status" style="display: flex; flex-direction: column; gap: 12px; padding: 8px 0">
+<p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; font-weight: 700">{{ t.wDoneT }}</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.55; color: #3E4C47">{{ t.wDoneD }}</p>
+</div>
+</sc-if>
+</div>
+</div>
+</section>
+
+<section id="faq" style="max-width: 1120px; margin: 0 auto; padding: 88px 24px; display: flex; flex-direction: column; gap: 24px">
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 32px">{{ t.faqTitle }}</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px 32px">
+<sc-for list="{{ t.faq }}" as="q" hint-placeholder-count="6"><div style="display: flex; flex-direction: column; gap: 8px"><p style="margin: 0; font-weight: 600; font-size: 17px">{{ q.q }}</p><p style="margin: 0; font-size: 16px; line-height: 1.55; color: #3E4C47">{{ q.a }}</p></div></sc-for>
+</div>
+</section>
+
+<footer style="border-top: 1px solid #DDE2DE">
+<div style="max-width: 1120px; margin: 0 auto; padding: 28px 24px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; font-size: 14px; color: #55635E">
+<span>© 2026 Ricontatta</span>
+<a href="privacy.html?lang={{ lang }}">{{ t.privacyCap }}</a>
+</div>
+</footer>
+
+</div>
+</script>
+<script>
+// ---- Lista d'attesa su Supabase ----
+// Incolla qui l'URL del progetto e la chiave pubblica (Project Settings → API Keys:
+// la "publishable key", oppure la vecchia "anon key"). Può stare nella pagina:
+// la tabella accetta solo nuove iscrizioni e non permette di leggerle (vedi supabase/waitlist.sql).
+// Non mettere mai qui la "secret key" o la "service_role key".
+const SUPABASE_URL = 'https://qqmicthvryftgtkudwgw.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_GIggYMLBJH2eLyejGjL7XQ_EMemVBXd';
+// Versione dell'informativa privacy accettata con l'iscrizione: va cambiata
+// insieme a PRIVACY_VERSION in privacy.html ogni volta che si modifica l'informativa.
+const PRIVACY_VERSION = '2026-12-16';
+
+async function saveToWaitlist(row) {
+  if (!SUPABASE_URL || !SUPABASE_KEY) throw new Error('Lista d\'attesa non configurata: compila SUPABASE_URL e SUPABASE_KEY in index.html.');
+  const headers = { 'Content-Type': 'application/json', apikey: SUPABASE_KEY, Prefer: 'return=minimal' };
+  if (SUPABASE_KEY.startsWith('eyJ')) headers.Authorization = 'Bearer ' + SUPABASE_KEY; // vecchia chiave "anon"
+  const res = await fetch(SUPABASE_URL.replace(/\/+$/, '') + '/rest/v1/waitlist', { method: 'POST', headers, body: JSON.stringify(row) });
+  // 409 = email già in lista: per chi si iscrive va bene così, e non riveliamo chi è già iscritto.
+  if (res.ok || res.status === 409) return;
+  throw new Error('Supabase ha risposto ' + res.status + ': ' + (await res.text()));
+}
+
+// Base della logica della pagina (al posto del runtime dell'editor di design)
+class DCLogic {
+  constructor() { this.props = {}; this.state = {}; }
+  setState(patch) { Object.assign(this.state, patch); render(); }
+}
+
+class Component extends DCLogic {
+  dict() {
+    const C1 = '#0E6B5C', C2 = '#8A4B14', C3 = '#2F4E8C';
+    return {
+      it: {
+        langLabel: "Lingua", navFun: "Funzioni", navPrezzi: "Prezzi", navConf: "Confronto", navCta: "Entra nella lista d'attesa",
+        tagline: "Ti dice chi ricontattare oggi e ti prepara il messaggio su WhatsApp, Instagram ed email.",
+        h1: "Nessun preventivo resta senza risposta.",
+        chips: ["30 giorni gratis, senza carta", "Fino a 5 utenti a 85 € al mese", "WhatsApp e Instagram inclusi"],
+        ctaFounder: "Blocca l'offerta fondatori", ctaPrices: "Vedi i prezzi",
+        cardTitle: "Oggi in agenzia", example: "Esempio",
+        rows: [
+          { n: "Famiglia R. · Giappone, aprile", s: "Da ricontattare", c: C1, d: "Preventivo inviato 3 giorni fa · arrivato da WhatsApp" },
+          { n: "Giulia M. · Viaggio di nozze", s: "Nuova richiesta", c: C2, d: "Arrivata da Instagram ieri sera" },
+          { n: "Marco T. · Crociera, agosto", s: "Confermato", c: C3, d: "" }
+        ],
+        msgLabel: "Messaggio pronto",
+        msg: "Ciao! Ti ho mandato il preventivo per il Giappone qualche giorno fa: hai avuto modo di guardarlo? Se vuoi, posso tenere le camere ancora per qualche giorno.",
+        fSub: "Tutto incluso in ogni piano, senza moduli da comprare a parte.",
+        fLaunch: "Disponibili al lancio",
+        launch: [
+          { t: "Richieste da ogni canale", d: "Le richieste che incolli da chat ed email. Tutte in un posto." },
+          { t: "Ricontatti con l'AI", d: "La lista di chi ricontattare oggi e il messaggio pronto nella lingua del cliente, da inviare con un tap." }
+        ],
+        fSoon: "In arrivo dopo il lancio, senza costi in più",
+        soon: ["Schede clienti e viaggi", "Preventivi e itinerari con il tuo marchio", "Importazione automatica delle conferme", "Attività e scadenze del team", "Pagamenti online e autorizzazioni carta", "Fatture e commissioni", "App con l'itinerario per i tuoi clienti", "Mini-sito dell'agenzia", "Viaggi di gruppo", "Report su vendite e guadagni"],
+        rEyebrow: "La funzione Ricontatta",
+        rSub: "Le richieste arrivano da tre app diverse, le risposte partono tardi e dopo il preventivo il ricontatto salta. Così le prenotazioni vanno altrove. Ricontatta ti dice chi ricontattare oggi e cosa scrivergli.",
+        steps: [
+          { n: "1", t: "Aggiungi la richiesta in un attimo", d: "Incolli la chat o l'email: l'AI compila nome, destinazione, date, budget e canale." },
+          { n: "2", t: "Apri la lista “Da ricontattare oggi”", d: "Ogni preventivo ha la sua data di ricontatto, per esempio dopo 1, 3 e 7 giorni. Nessuno resta indietro." },
+          { n: "3", t: "Controlla il messaggio e invialo", d: "L'AI lo scrive nella lingua del cliente. Lo rileggi e lo invii con un tap da WhatsApp, Instagram o email, dal tuo numero di sempre." }
+        ],
+        pTitle: "Tutte le funzioni in ogni piano. Cambia solo quante persone siete.",
+        billing: "Periodo di fatturazione", monthly: "Mensile", annual: "Annuale · 2 mesi gratis",
+        perMonth: "al mese", perYear: "all'anno",
+        consName: "Consulente", consFor: "Da 1 a 4 utenti: scegli quanti siete.",
+        consNoteM: "Oppure {y} all'anno, con 2 mesi gratis.", consNoteA: "Circa {m} al mese: paghi 10 mesi invece di 12.",
+        usersLabel: "Utenti", one: "1 utente", many: "{n} utenti",
+        consList: ["Tutte le funzioni, clienti e viaggi illimitati", "WhatsApp, Instagram ed email", "AI inclusa, senza pacchetti a parte", "Assistenza in italiano"],
+        agName: "Agenzia", agBadge: "Il più conveniente per un team", agFor: "Per agenzie fino a 5 persone.",
+        agNoteM: "Oppure 850 € all'anno, con 2 mesi gratis.", agNoteA: "Circa 70,83 € al mese: paghi 10 mesi invece di 12.",
+        agList: ["Fino a 5 utenti; ogni utente in più 12 € al mese", "Tutto quello che c'è nel piano Consulente", "Aiuto a trasferire clienti e preventivi"],
+        guar: [{ t: "30 giorni di prova gratis", d: "Nessuna carta di credito richiesta." }, { t: "Soddisfatti o rimborsati", d: "30 giorni dal primo pagamento." }, { t: "Nessun vincolo", d: "Disdici con un clic, quando vuoi." }],
+        vat: "Prezzi IVA esclusa.",
+        foEyebrow: "Offerta fondatori · primi 100 iscritti",
+        foTitle: "Prezzo bloccato per sempre, 2 mesi gratis in più e il trasferimento dei dati lo facciamo noi.",
+        foSub: "Vale per entrambi i piani. Iscriviti alla lista d'attesa: al lancio ti scriviamo per primo.", foCta: "Prenota il mio posto",
+        cTitle: "I canali che usi davvero, fino al 60% in meno.",
+        cSub: "Il confronto è per un'agenzia di 5 persone.",
+        th0: "Agenzia di 5 persone", th2: "Suite per agenti di viaggio",
+        c: {
+          r1: { k: "Pagamento mensile", u: "85 € al mese", o: "189–245 $ al mese" },
+          r2: { k: "Pagamento annuale", u: "850 € all'anno, circa 70,83 € al mese", o: "119–175 $ al mese" },
+          r3: { k: "Prova gratuita", u: "30 giorni, senza carta", o: "7–10 giorni" },
+          r6: { k: "WhatsApp e Instagram", u: "Inclusi", o: "Non presenti nei piani" },
+          r7: { k: "Uso dell'AI", u: "Incluso, senza pacchetti a parte", o: "In alcune, con limiti mensili o solo nei piani superiori" },
+          r8: { k: "Lingua e assistenza", u: "Italiano, inglese, spagnolo e tedesco", o: "Solo inglese" }
+        },
+        cNote: "Prezzi pubblici per 5 utenti, rilevati a dicembre 2026 sui siti dei principali software per agenti di viaggio. Ricontatta IVA esclusa. I prezzi possono cambiare.",
+        kEyebrow: "Fai i tuoi conti", kTitle: "Quanto vale un preventivo recuperato?", kSub: "Inserisci i tuoi numeri: vedi subito se il piano si ripaga.",
+        kL1: "Prenotazioni recuperate al mese", kL2: "Il tuo guadagno medio per prenotazione (€)", kPh: "Per esempio la tua commissione media",
+        kReady: "Guadagno recuperato ogni mese", kWait: "Inserisci il tuo guadagno medio per prenotazione",
+        kMore: "Il piano Consulente costa {p} al mese: resta {x} in più.", kCost: "Il piano Consulente costa {p} al mese.", kOnly: "Il calcolo usa solo i numeri che inserisci.",
+        wEyebrow: "Lista d'attesa", wTitle: "Sii tra i primi a provarlo.",
+        wSub: "Lascia i tuoi dati: ti scriviamo quando apriamo gli accessi. Niente spam, e puoi cancellarti quando vuoi.",
+        wName: "Nome", wEmail: "Email", wAgency: "Nome dell'agenzia (facoltativo)", wChannel: "Da dove ti arrivano più richieste?", wChoose: "Scegli un canale", wPhone: "Telefono o di persona",
+        wPriv1: "Acconsento al trattamento dei miei dati per ricevere aggiornamenti su Ricontatta, come descritto nell'", privacy: "informativa privacy", wPriv2: ".",
+        wBtn: "Iscrivimi alla lista d'attesa", wSending: "Invio in corso…", wErr: "Non siamo riusciti a salvare l'iscrizione. Controlla la connessione e riprova tra poco.", wDoneT: "Sei nella lista.", wDoneD: "Grazie! Ti scriviamo appena apriamo gli accessi, con l'offerta fondatori.",
+        faqTitle: "Domande frequenti",
+        faq: [
+          { q: "Cosa succede dopo i 30 giorni gratis?", a: "Scegli tu piano e periodo. Se non fai nulla, la prova finisce e non paghi niente." },
+          { q: "Le funzioni in arrivo costeranno di più?", a: "No: si aggiungono al tuo piano senza costi in più." },
+          { q: "Posso portare i clienti dal programma che uso oggi?", a: "Sì, da un file Excel o CSV. Per i fondatori il trasferimento lo facciamo noi." },
+          { q: "Devo collegare il mio WhatsApp?", a: "No. Il messaggio si apre già scritto nel tuo WhatsApp e lo invii tu, dal tuo numero di sempre." },
+          { q: "L'AI ha dei limiti d'uso?", a: "È compresa nel prezzo: non ci sono pacchetti da acquistare a parte." },
+          { q: "Quando sarà disponibile?", a: "Apriamo gli accessi il 20 gennaio 2027, prima a chi è in lista d'attesa." }
+        ],
+        privacyCap: "Informativa privacy"
+      },
+      en: {
+        langLabel: "Language", navFun: "Features", navPrezzi: "Pricing", navConf: "Comparison", navCta: "Join the waitlist",
+        tagline: "Tells you who to follow up with today and drafts the message for WhatsApp, Instagram and email.",
+        h1: "No quote goes unanswered.",
+        chips: ["30 days free, no card needed", "Up to 5 users for €85 a month", "WhatsApp and Instagram included"],
+        ctaFounder: "Lock in the founder offer", ctaPrices: "See pricing",
+        cardTitle: "Today at the agency", example: "Example",
+        rows: [
+          { n: "The R. family · Japan, April", s: "Follow up", c: C1, d: "Quote sent 3 days ago · came in via WhatsApp" },
+          { n: "Giulia M. · Honeymoon", s: "New inquiry", c: C2, d: "Came in via Instagram last night" },
+          { n: "Marco T. · Cruise, August", s: "Confirmed", c: C3, d: "" }
+        ],
+        msgLabel: "Ready-to-send message",
+        msg: "Hi! I sent you the quote for Japan a few days ago: have you had a chance to look at it? If you like, I can hold the rooms for a few more days.",
+        fSub: "Everything is included in every plan, with no add-ons to buy.",
+        fLaunch: "Available at launch",
+        launch: [
+          { t: "Inquiries from every channel", d: "Inquiries you paste from chats and emails. All in one place." },
+          { t: "AI follow-ups", d: "Today's follow-up list and a ready message in your client's language, sent with one tap." }
+        ],
+        fSoon: "Coming after launch, at no extra cost",
+        soon: ["Client and trip profiles", "Branded quotes and itineraries", "Automatic import of confirmations", "Team tasks and deadlines", "Online payments and card authorizations", "Invoices and commissions", "Itinerary app for your clients", "Agency mini-site", "Group trips", "Sales and earnings reports"],
+        rEyebrow: "The Ricontatta feature",
+        rSub: "Inquiries arrive in three different apps, replies go out late, and after the quote nobody follows up. So bookings go elsewhere. Ricontatta tells you who to follow up with today and what to write.",
+        steps: [
+          { n: "1", t: "Add the inquiry in seconds", d: "Paste the chat or email: the AI fills in name, destination, dates, budget and channel." },
+          { n: "2", t: "Open the “Follow up today” list", d: "Each quote gets its follow-up date, for example after 1, 3 and 7 days. Nobody gets left behind." },
+          { n: "3", t: "Check the message and send it", d: "The AI writes it in your client's language. You review it and send it with one tap from WhatsApp, Instagram or email, from your usual number." }
+        ],
+        pTitle: "Every feature in every plan. Only your team size changes.",
+        billing: "Billing period", monthly: "Monthly", annual: "Yearly · 2 months free",
+        perMonth: "a month", perYear: "a year",
+        consName: "Advisor", consFor: "From 1 to 4 users: choose your team size.",
+        consNoteM: "Or {y} a year, with 2 months free.", consNoteA: "About {m} a month: you pay for 10 months instead of 12.",
+        usersLabel: "Users", one: "1 user", many: "{n} users",
+        consList: ["Every feature, unlimited clients and trips", "WhatsApp, Instagram and email", "AI included, no add-on packs", "Support in English"],
+        agName: "Agency", agBadge: "Best value for a team", agFor: "For agencies of up to 5 people.",
+        agNoteM: "Or €850 a year, with 2 months free.", agNoteA: "About €70.83 a month: you pay for 10 months instead of 12.",
+        agList: ["Up to 5 users; each extra user €12 a month", "Everything in the Advisor plan", "Help moving your clients and quotes"],
+        guar: [{ t: "30-day free trial", d: "No credit card required." }, { t: "Money-back guarantee", d: "30 days from your first payment." }, { t: "No lock-in", d: "Cancel with one click, whenever you like." }],
+        vat: "Prices exclude VAT.",
+        foEyebrow: "Founder offer · first 100 sign-ups",
+        foTitle: "Price locked forever, 2 extra months free, and we move your data for you.",
+        foSub: "Valid for both plans. Join the waitlist: we'll write to you first at launch.", foCta: "Reserve my spot",
+        cTitle: "The channels you actually use, for up to 60% less.",
+        cSub: "The comparison is for a 5-person agency.",
+        th0: "5-person agency", th2: "Travel advisor suites",
+        c: {
+          r1: { k: "Monthly billing", u: "€85 a month", o: "$189–245 a month" },
+          r2: { k: "Yearly billing", u: "€850 a year, about €70.83 a month", o: "$119–175 a month" },
+          r3: { k: "Free trial", u: "30 days, no card", o: "7–10 days" },
+          r6: { k: "WhatsApp and Instagram", u: "Included", o: "Not in their plans" },
+          r7: { k: "AI usage", u: "Included, no add-on packs", o: "In some, with monthly limits or only on higher plans" },
+          r8: { k: "Language and support", u: "Italian, English, Spanish and German", o: "English only" }
+        },
+        cNote: "Public prices for 5 users, checked in December 2026 on the websites of leading travel advisor software. Ricontatta prices exclude VAT. Prices may change.",
+        kEyebrow: "Do the math", kTitle: "What is a recovered quote worth?", kSub: "Enter your numbers and see right away whether the plan pays for itself.",
+        kL1: "Bookings recovered per month", kL2: "Your average earnings per booking (€)", kPh: "For example, your average commission",
+        kReady: "Earnings recovered each month", kWait: "Enter your average earnings per booking",
+        kMore: "The Advisor plan costs {p} a month: that leaves you {x} extra.", kCost: "The Advisor plan costs {p} a month.", kOnly: "The calculation only uses the numbers you enter.",
+        wEyebrow: "Waitlist", wTitle: "Be among the first to try it.",
+        wSub: "Leave your details: we'll write to you when we open access. No spam, and you can unsubscribe at any time.",
+        wName: "Name", wEmail: "Email", wAgency: "Agency name (optional)", wChannel: "Where do most of your inquiries come from?", wChoose: "Choose a channel", wPhone: "Phone or in person",
+        wPriv1: "I agree to the processing of my data to receive updates about Ricontatta, as described in the ", privacy: "privacy policy", wPriv2: ".",
+        wBtn: "Join the waitlist", wSending: "Sending…", wErr: "We couldn't save your sign-up. Check your connection and try again shortly.", wDoneT: "You're on the list.", wDoneD: "Thank you! We'll write to you as soon as we open access, with the founder offer.",
+        faqTitle: "Frequently asked questions",
+        faq: [
+          { q: "What happens after the 30 free days?", a: "You choose the plan and billing period. If you do nothing, the trial ends and you pay nothing." },
+          { q: "Will the upcoming features cost more?", a: "No: they are added to your plan at no extra cost." },
+          { q: "Can I bring my clients over from the software I use today?", a: "Yes, from an Excel or CSV file. For founders, we do the move for you." },
+          { q: "Do I need to connect my WhatsApp?", a: "No. The message opens ready-written in your WhatsApp and you send it yourself, from your usual number." },
+          { q: "Are there limits on AI usage?", a: "It's included in the price: there are no packs to buy separately." },
+          { q: "When will it be available?", a: "We open access on 20 January 2027, waitlist first." }
+        ],
+        privacyCap: "Privacy policy"
+      },
+      es: {
+        langLabel: "Idioma", navFun: "Funciones", navPrezzi: "Precios", navConf: "Comparación", navCta: "Únete a la lista de espera",
+        tagline: "Te dice a quién contactar hoy y te prepara el mensaje para WhatsApp, Instagram y email.",
+        h1: "Ningún presupuesto se queda sin respuesta.",
+        chips: ["30 días gratis, sin tarjeta", "Hasta 5 usuarios por 85 € al mes", "WhatsApp e Instagram incluidos"],
+        ctaFounder: "Asegura la oferta de fundadores", ctaPrices: "Ver precios",
+        cardTitle: "Hoy en la agencia", example: "Ejemplo",
+        rows: [
+          { n: "Familia R. · Japón, abril", s: "Por recontactar", c: C1, d: "Presupuesto enviado hace 3 días · llegó por WhatsApp" },
+          { n: "Giulia M. · Luna de miel", s: "Nueva solicitud", c: C2, d: "Llegó por Instagram anoche" },
+          { n: "Marco T. · Crucero, agosto", s: "Confirmado", c: C3, d: "" }
+        ],
+        msgLabel: "Mensaje listo",
+        msg: "¡Hola! Te envié el presupuesto para Japón hace unos días: ¿has podido verlo? Si quieres, puedo mantener las habitaciones unos días más.",
+        fSub: "Todo incluido en cada plan, sin módulos que comprar aparte.",
+        fLaunch: "Disponibles en el lanzamiento",
+        launch: [
+          { t: "Solicitudes de todos los canales", d: "Las solicitudes que pegas desde chats y emails. Todo en un solo lugar." },
+          { t: "Seguimientos con IA", d: "La lista de a quién contactar hoy y el mensaje listo en el idioma del cliente, para enviar con un toque." }
+        ],
+        fSoon: "Llegan después del lanzamiento, sin coste adicional",
+        soon: ["Fichas de clientes y viajes", "Presupuestos e itinerarios con tu marca", "Importación automática de confirmaciones", "Tareas y plazos del equipo", "Pagos online y autorizaciones de tarjeta", "Facturas y comisiones", "App con el itinerario para tus clientes", "Minisitio de la agencia", "Viajes en grupo", "Informes de ventas y ganancias"],
+        rEyebrow: "La función Ricontatta",
+        rSub: "Las solicitudes llegan por tres apps distintas, las respuestas salen tarde y, después del presupuesto, nadie hace seguimiento. Así las reservas se van a otra parte. Ricontatta te dice a quién contactar hoy y qué escribirle.",
+        steps: [
+          { n: "1", t: "Añade la solicitud en un momento", d: "Pegas el chat o el email: la IA rellena nombre, destino, fechas, presupuesto y canal." },
+          { n: "2", t: "Abre la lista «Por recontactar hoy»", d: "Cada presupuesto tiene su fecha de seguimiento, por ejemplo a los 1, 3 y 7 días. Nadie se queda atrás." },
+          { n: "3", t: "Revisa el mensaje y envíalo", d: "La IA lo escribe en el idioma del cliente. Lo revisas y lo envías con un toque desde WhatsApp, Instagram o email, desde tu número de siempre." }
+        ],
+        pTitle: "Todas las funciones en cada plan. Solo cambia cuántos sois.",
+        billing: "Periodo de facturación", monthly: "Mensual", annual: "Anual · 2 meses gratis",
+        perMonth: "al mes", perYear: "al año",
+        consName: "Asesor", consFor: "De 1 a 4 usuarios: elige cuántos sois.",
+        consNoteM: "O {y} al año, con 2 meses gratis.", consNoteA: "Unos {m} al mes: pagas 10 meses en lugar de 12.",
+        usersLabel: "Usuarios", one: "1 usuario", many: "{n} usuarios",
+        consList: ["Todas las funciones, clientes y viajes ilimitados", "WhatsApp, Instagram y email", "IA incluida, sin paquetes aparte", "Soporte en español"],
+        agName: "Agencia", agBadge: "El más conveniente para un equipo", agFor: "Para agencias de hasta 5 personas.",
+        agNoteM: "O 850 € al año, con 2 meses gratis.", agNoteA: "Unos 70,83 € al mes: pagas 10 meses en lugar de 12.",
+        agList: ["Hasta 5 usuarios; cada usuario adicional, 12 € al mes", "Todo lo del plan Asesor", "Ayuda para trasladar clientes y presupuestos"],
+        guar: [{ t: "30 días de prueba gratis", d: "Sin tarjeta de crédito." }, { t: "Satisfecho o te devolvemos el dinero", d: "30 días desde el primer pago." }, { t: "Sin permanencia", d: "Cancela con un clic, cuando quieras." }],
+        vat: "Precios sin IVA.",
+        foEyebrow: "Oferta de fundadores · primeros 100 inscritos",
+        foTitle: "Precio bloqueado para siempre, 2 meses gratis más y nosotros trasladamos tus datos.",
+        foSub: "Válida para ambos planes. Únete a la lista de espera: en el lanzamiento te escribimos primero.", foCta: "Reserva mi plaza",
+        cTitle: "Los canales que de verdad usas, hasta un 60% más barato.",
+        cSub: "La comparación es para una agencia de 5 personas.",
+        th0: "Agencia de 5 personas", th2: "Software para agentes de viaje",
+        c: {
+          r1: { k: "Pago mensual", u: "85 € al mes", o: "189–245 $ al mes" },
+          r2: { k: "Pago anual", u: "850 € al año, unos 70,83 € al mes", o: "119–175 $ al mes" },
+          r3: { k: "Prueba gratuita", u: "30 días, sin tarjeta", o: "7–10 días" },
+          r6: { k: "WhatsApp e Instagram", u: "Incluidos", o: "No están en sus planes" },
+          r7: { k: "Uso de la IA", u: "Incluido, sin paquetes aparte", o: "En algunos, con límites mensuales o solo en planes superiores" },
+          r8: { k: "Idioma y soporte", u: "Italiano, inglés, español y alemán", o: "Solo inglés" }
+        },
+        cNote: "Precios públicos para 5 usuarios, consultados en diciembre de 2026 en las webs de los principales programas para agentes de viaje. Precios de Ricontatta sin IVA. Los precios pueden cambiar.",
+        kEyebrow: "Haz tus cuentas", kTitle: "¿Cuánto vale un presupuesto recuperado?", kSub: "Introduce tus números y comprueba al momento si el plan se paga solo.",
+        kL1: "Reservas recuperadas al mes", kL2: "Tu ganancia media por reserva (€)", kPh: "Por ejemplo, tu comisión media",
+        kReady: "Ganancia recuperada cada mes", kWait: "Introduce tu ganancia media por reserva",
+        kMore: "El plan Asesor cuesta {p} al mes: te quedan {x} más.", kCost: "El plan Asesor cuesta {p} al mes.", kOnly: "El cálculo solo usa los números que introduces.",
+        wEyebrow: "Lista de espera", wTitle: "Sé de los primeros en probarlo.",
+        wSub: "Déjanos tus datos: te escribimos cuando abramos el acceso. Sin spam, y puedes darte de baja cuando quieras.",
+        wName: "Nombre", wEmail: "Email", wAgency: "Nombre de la agencia (opcional)", wChannel: "¿De dónde te llegan más solicitudes?", wChoose: "Elige un canal", wPhone: "Teléfono o en persona",
+        wPriv1: "Acepto el tratamiento de mis datos para recibir novedades sobre Ricontatta, como se describe en la ", privacy: "política de privacidad", wPriv2: ".",
+        wBtn: "Apuntarme a la lista de espera", wSending: "Enviando…", wErr: "No hemos podido guardar tu inscripción. Comprueba la conexión y vuelve a intentarlo en un momento.", wDoneT: "Estás en la lista.", wDoneD: "¡Gracias! Te escribimos en cuanto abramos el acceso, con la oferta de fundadores.",
+        faqTitle: "Preguntas frecuentes",
+        faq: [
+          { q: "¿Qué pasa después de los 30 días gratis?", a: "Tú eliges plan y periodo. Si no haces nada, la prueba termina y no pagas nada." },
+          { q: "¿Las funciones que llegarán costarán más?", a: "No: se añaden a tu plan sin coste adicional." },
+          { q: "¿Puedo traer mis clientes desde el programa que uso hoy?", a: "Sí, desde un archivo Excel o CSV. A los fundadores les hacemos nosotros el traslado." },
+          { q: "¿Tengo que conectar mi WhatsApp?", a: "No. El mensaje se abre ya escrito en tu WhatsApp y lo envías tú, desde tu número de siempre." },
+          { q: "¿La IA tiene límites de uso?", a: "Está incluida en el precio: no hay paquetes que comprar aparte." },
+          { q: "¿Cuándo estará disponible?", a: "Abrimos el acceso el 20 de enero de 2027, primero a quien esté en la lista de espera." }
+        ],
+        privacyCap: "Política de privacidad"
+      },
+      de: {
+        langLabel: "Sprache", navFun: "Funktionen", navPrezzi: "Preise", navConf: "Vergleich", navCta: "Auf die Warteliste",
+        tagline: "Zeigt Ihnen, wen Sie heute kontaktieren sollten, und bereitet die Nachricht für WhatsApp, Instagram und E-Mail vor.",
+        h1: "Kein Angebot bleibt unbeantwortet.",
+        chips: ["30 Tage gratis, ohne Kreditkarte", "Bis zu 5 Nutzer für 85 € im Monat", "WhatsApp und Instagram inklusive"],
+        ctaFounder: "Gründerangebot sichern", ctaPrices: "Preise ansehen",
+        cardTitle: "Heute im Reisebüro", example: "Beispiel",
+        rows: [
+          { n: "Familie R. · Japan, April", s: "Nachfassen", c: C1, d: "Angebot vor 3 Tagen gesendet · kam über WhatsApp" },
+          { n: "Giulia M. · Hochzeitsreise", s: "Neue Anfrage", c: C2, d: "Gestern Abend über Instagram" },
+          { n: "Marco T. · Kreuzfahrt, August", s: "Bestätigt", c: C3, d: "" }
+        ],
+        msgLabel: "Nachricht bereit",
+        msg: "Hallo! Ich habe Ihnen vor ein paar Tagen das Angebot für Japan geschickt: Hatten Sie schon Gelegenheit, es sich anzusehen? Wenn Sie möchten, halte ich die Zimmer noch ein paar Tage für Sie frei.",
+        fSub: "Alles in jedem Tarif enthalten, ohne Module, die man extra kaufen muss.",
+        fLaunch: "Zum Start verfügbar",
+        launch: [
+          { t: "Anfragen aus allen Kanälen", d: "Anfragen, die Sie aus Chats und E-Mails einfügen. Alles an einem Ort." },
+          { t: "Nachfassen mit KI", d: "Die Liste, wen Sie heute kontaktieren sollten, und die fertige Nachricht in der Sprache des Kunden, mit einem Tipp versendet." }
+        ],
+        fSoon: "Kommt nach dem Start, ohne Aufpreis",
+        soon: ["Kunden- und Reiseprofile", "Angebote und Reisepläne mit Ihrem Logo", "Automatischer Import von Buchungsbestätigungen", "Aufgaben und Fristen im Team", "Online-Zahlungen und Kreditkartenautorisierungen", "Rechnungen und Provisionen", "Reiseplan-App für Ihre Kunden", "Mini-Website für Ihr Reisebüro", "Gruppenreisen", "Berichte zu Umsatz und Einnahmen"],
+        rEyebrow: "Die Funktion Ricontatta",
+        rSub: "Anfragen kommen über drei verschiedene Apps, Antworten gehen zu spät raus, und nach dem Angebot fasst niemand nach. So gehen Buchungen woandershin. Ricontatta zeigt Ihnen, wen Sie heute kontaktieren sollten und was Sie schreiben können.",
+        steps: [
+          { n: "1", t: "Anfrage im Handumdrehen erfassen", d: "Chat oder E-Mail einfügen: Die KI füllt Name, Ziel, Reisedaten, Budget und Kanal aus." },
+          { n: "2", t: "Die Liste „Heute nachfassen“ öffnen", d: "Jedes Angebot erhält sein Nachfassdatum, zum Beispiel nach 1, 3 und 7 Tagen. Niemand wird vergessen." },
+          { n: "3", t: "Nachricht prüfen und senden", d: "Die KI schreibt sie in der Sprache des Kunden. Sie lesen sie und senden sie mit einem Tipp über WhatsApp, Instagram oder E-Mail, von Ihrer gewohnten Nummer." }
+        ],
+        pTitle: "Alle Funktionen in jedem Tarif. Nur die Teamgröße ändert sich.",
+        billing: "Abrechnungszeitraum", monthly: "Monatlich", annual: "Jährlich · 2 Monate gratis",
+        perMonth: "im Monat", perYear: "im Jahr",
+        consName: "Berater", consFor: "1 bis 4 Nutzer: Wählen Sie Ihre Teamgröße.",
+        consNoteM: "Oder {y} im Jahr, mit 2 Monaten gratis.", consNoteA: "Rund {m} im Monat: Sie zahlen 10 statt 12 Monate.",
+        usersLabel: "Nutzer", one: "1 Nutzer", many: "{n} Nutzer",
+        consList: ["Alle Funktionen, unbegrenzt Kunden und Reisen", "WhatsApp, Instagram und E-Mail", "KI inklusive, ohne Zusatzpakete", "Support auf Deutsch"],
+        agName: "Reisebüro", agBadge: "Am günstigsten für Teams", agFor: "Für Reisebüros mit bis zu 5 Personen.",
+        agNoteM: "Oder 850 € im Jahr, mit 2 Monaten gratis.", agNoteA: "Rund 70,83 € im Monat: Sie zahlen 10 statt 12 Monate.",
+        agList: ["Bis zu 5 Nutzer; jeder weitere Nutzer 12 € im Monat", "Alles aus dem Tarif Berater", "Hilfe beim Umzug Ihrer Kunden und Angebote"],
+        guar: [{ t: "30 Tage kostenlos testen", d: "Keine Kreditkarte nötig." }, { t: "Geld-zurück-Garantie", d: "30 Tage ab der ersten Zahlung." }, { t: "Keine Vertragsbindung", d: "Mit einem Klick kündigen, jederzeit." }],
+        vat: "Preise zzgl. MwSt.",
+        foEyebrow: "Gründerangebot · die ersten 100 Anmeldungen",
+        foTitle: "Preis für immer fixiert, 2 Monate extra gratis, und wir übernehmen den Umzug Ihrer Daten.",
+        foSub: "Gilt für beide Tarife. Tragen Sie sich in die Warteliste ein: Zum Start schreiben wir Ihnen zuerst.", foCta: "Platz reservieren",
+        cTitle: "Die Kanäle, die Sie wirklich nutzen, bis zu 60 % günstiger.",
+        cSub: "Der Vergleich gilt für ein Reisebüro mit 5 Personen.",
+        th0: "Reisebüro mit 5 Personen", th2: "Software für Reiseberater",
+        c: {
+          r1: { k: "Monatliche Zahlung", u: "85 € im Monat", o: "189–245 $ im Monat" },
+          r2: { k: "Jährliche Zahlung", u: "850 € im Jahr, rund 70,83 € im Monat", o: "119–175 $ im Monat" },
+          r3: { k: "Kostenlose Testphase", u: "30 Tage, ohne Kreditkarte", o: "7–10 Tage" },
+          r6: { k: "WhatsApp und Instagram", u: "Inklusive", o: "Nicht in den Tarifen" },
+          r7: { k: "KI-Nutzung", u: "Inklusive, ohne Zusatzpakete", o: "Bei manchen mit Monatslimits oder nur in höheren Tarifen" },
+          r8: { k: "Sprache und Support", u: "Italienisch, Englisch, Spanisch und Deutsch", o: "Nur Englisch" }
+        },
+        cNote: "Öffentliche Preise für 5 Nutzer, im Dezember 2026 auf den Websites führender Software für Reiseberater erhoben. Preise von Ricontatta zzgl. MwSt. Preise können sich ändern.",
+        kEyebrow: "Rechnen Sie selbst", kTitle: "Was ist ein zurückgewonnenes Angebot wert?", kSub: "Geben Sie Ihre Zahlen ein und sehen Sie sofort, ob sich der Tarif rechnet.",
+        kL1: "Zurückgewonnene Buchungen pro Monat", kL2: "Ihr durchschnittlicher Verdienst pro Buchung (€)", kPh: "Zum Beispiel Ihre durchschnittliche Provision",
+        kReady: "Zurückgewonnener Verdienst pro Monat", kWait: "Geben Sie Ihren durchschnittlichen Verdienst pro Buchung ein",
+        kMore: "Der Tarif Berater kostet {p} im Monat: Es bleiben {x} mehr.", kCost: "Der Tarif Berater kostet {p} im Monat.", kOnly: "Die Berechnung nutzt nur die Zahlen, die Sie eingeben.",
+        wEyebrow: "Warteliste", wTitle: "Gehören Sie zu den Ersten, die es testen.",
+        wSub: "Hinterlassen Sie Ihre Daten: Wir schreiben Ihnen, sobald wir den Zugang öffnen. Kein Spam, Abmeldung jederzeit möglich.",
+        wName: "Name", wEmail: "E-Mail", wAgency: "Name des Reisebüros (optional)", wChannel: "Woher kommen die meisten Ihrer Anfragen?", wChoose: "Kanal wählen", wPhone: "Telefon oder persönlich",
+        wPriv1: "Ich willige in die Verarbeitung meiner Daten ein, um Neuigkeiten zu Ricontatta zu erhalten, wie in der ", privacy: "Datenschutzerklärung", wPriv2: " beschrieben.",
+        wBtn: "Auf die Warteliste setzen", wSending: "Wird gesendet…", wErr: "Wir konnten Ihre Anmeldung nicht speichern. Bitte prüfen Sie Ihre Verbindung und versuchen Sie es gleich noch einmal.", wDoneT: "Sie stehen auf der Liste.", wDoneD: "Danke! Wir schreiben Ihnen, sobald wir den Zugang öffnen, mit dem Gründerangebot.",
+        faqTitle: "Häufige Fragen",
+        faq: [
+          { q: "Was passiert nach den 30 Gratistagen?", a: "Sie wählen Tarif und Zeitraum. Wenn Sie nichts tun, endet der Test und Sie zahlen nichts." },
+          { q: "Kosten die kommenden Funktionen mehr?", a: "Nein: Sie kommen ohne Aufpreis zu Ihrem Tarif hinzu." },
+          { q: "Kann ich meine Kunden aus meiner jetzigen Software übernehmen?", a: "Ja, aus einer Excel- oder CSV-Datei. Für Gründer übernehmen wir den Umzug." },
+          { q: "Muss ich mein WhatsApp verbinden?", a: "Nein. Die Nachricht öffnet sich fertig geschrieben in Ihrem WhatsApp, und Sie senden sie selbst von Ihrer gewohnten Nummer." },
+          { q: "Gibt es Limits bei der KI-Nutzung?", a: "Sie ist im Preis enthalten: Es gibt keine Pakete, die man extra kaufen muss." },
+          { q: "Wann ist es verfügbar?", a: "Wir öffnen den Zugang am 20. Januar 2027, zuerst für alle auf der Warteliste." }
+        ],
+        privacyCap: "Datenschutzerklärung"
+      }
+    };
+  }
+  renderVals() {
+    const s = this.state || {};
+    const all = this.dict();
+    const lang = all[s.lang] ? s.lang : (all[this.props.lang] ? this.props.lang : 'it');
+    const t = all[lang];
+    const en = lang === 'en';
+    const money = (n) => en ? '€' + n : n + ' €';
+    const sent = !!s.sent;
+    const annual = s.billing === 'annual';
+    const recovered = s.recovered ?? '1';
+    const commission = s.commission ?? '';
+    const r = parseFloat(recovered);
+    const c = parseFloat(commission);
+    const ready = isFinite(r) && isFinite(c) && r >= 0 && c > 0;
+    const locale = { it: 'it-IT', en: 'en-GB', es: 'es-ES', de: 'de-DE' }[lang];
+    const fmt = (n) => money(Math.round(n).toLocaleString(locale));
+    const value = ready ? r * c : 0;
+    const users = [1, 2, 3, 4].indexOf(s.users) >= 0 ? s.users : 1;
+    const consM = { 1: 35, 2: 45, 3: 55, 4: 65 }[users];
+    const consY = consM * 10;
+    const eq = money((consY / 12).toLocaleString(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+    return {
+      t: t,
+      lang: lang,
+      setLang: (e) => this.setState({ lang: e.target.value }),
+      accent: this.props.accent ?? '#0E6B5C',
+      sent: sent,
+      notSent: !sent,
+      isMonthly: annual ? 'false' : 'true',
+      isAnnual: annual ? 'true' : 'false',
+      monthlyBg: annual ? 'transparent' : '#13211C',
+      monthlyFg: annual ? '#13211C' : '#FFFFFF',
+      annualBg: annual ? '#13211C' : 'transparent',
+      annualFg: annual ? '#FFFFFF' : '#13211C',
+      pickMonthly: () => this.setState({ billing: 'monthly' }),
+      pickAnnual: () => this.setState({ billing: 'annual' }),
+      period: annual ? t.perYear : t.perMonth,
+      consPrice: money(annual ? consY : consM),
+      consNote: annual ? t.consNoteA.replace('{m}', eq) : t.consNoteM.replace('{y}', money(consY)),
+      consList: [users === 1 ? t.one : t.many.replace('{n}', String(users))].concat(t.consList),
+      userOpts: [1, 2, 3, 4].map((n) => ({ n: String(n), pressed: n === users ? 'true' : 'false', bg: n === users ? '#13211C' : '#FFFFFF', fg: n === users ? '#FFFFFF' : '#13211C', pick: () => this.setState({ users: n }) })),
+      agPrice: money(annual ? 850 : 85),
+      agNote: annual ? t.agNoteA : t.agNoteM,
+      recovered: recovered,
+      commission: commission,
+      setRecovered: (e) => this.setState({ recovered: e.target.value }),
+      setCommission: (e) => this.setState({ commission: e.target.value }),
+      calcLabel: ready ? t.kReady : t.kWait,
+      calcValue: ready ? fmt(value) : '—',
+      calcNote: ready ? (value >= consM ? t.kMore.replace('{p}', money(consM)).replace('{x}', fmt(value - consM)) : t.kCost.replace('{p}', money(consM))) : t.kOnly,
+      sending: !!s.sending,
+      btnLabel: s.sending ? t.wSending : t.wBtn,
+      btnCursor: s.sending ? 'progress' : 'pointer',
+      btnOpacity: s.sending ? '0.7' : '1',
+      errDisplay: s.sendError ? 'block' : 'none',
+      errText: s.sendError ? t.wErr : '',
+      submit: async (e) => {
+        if (e && e.preventDefault) e.preventDefault();
+        if (this.state.sending) return;
+        // Leggo i campi prima di setState: il rendering ricrea il modulo.
+        const f = new FormData(e.target);
+        if (f.get('sito_web')) { this.setState({ sent: true }); return; } // campo trappola: lo compilano solo i bot
+        const clean = (k) => String(f.get(k) || '').trim();
+        this.setState({ sending: true, sendError: false });
+        try {
+          await saveToWaitlist({
+            nome: clean('nome'),
+            email: clean('email'),
+            agenzia: clean('agenzia') || null,
+            canale: clean('canale'),
+            lingua: lang,
+            consenso_privacy: f.get('privacy') === 'on',
+            versione_informativa: PRIVACY_VERSION
+          });
+          this.setState({ sending: false, sent: true });
+        } catch (err) {
+          console.error(err);
+          this.setState({ sending: false, sendError: true });
+        }
+      }
+    };
+  }
+}
+
+// ---- Mini motore di rendering (sostituisce il runtime dell'editor di design) ----
+// Il modello sta in <script id="tpl">: {{ percorso }} inserisce un valore,
+// <sc-for list="{{ lista }}" as="x"> ripete, <sc-if value="{{ cond }}"> mostra o nasconde,
+// onClick / onChange / onSubmit="{{ funzione }}" collegano gli eventi.
+const TPL = document.getElementById('tpl').textContent;
+const ROOT = document.getElementById('app');
+let handlers = [];
+const lookup = (ctx, path) => path.split('.').reduce((o, k) => (o == null ? undefined : o[k]), ctx);
+const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+function holes(text, ctx) {
+  text = text.replace(/\son([A-Z][A-Za-z]*)="\{\{\s*([\w.$]+)\s*\}\}"/g, (m, ev, path) => {
+    handlers.push(lookup(ctx, path));
+    return ' data-ev="' + ev.toLowerCase() + '" data-h="' + (handlers.length - 1) + '"';
+  });
+  return text.replace(/\{\{\s*([\w.$]+)\s*\}\}/g, (m, path) => {
+    const v = lookup(ctx, path);
+    return v === undefined || v === null ? '' : esc(typeof v === 'boolean' ? String(v) : v);
+  });
+}
+function fors(text, ctx) {
+  return text.replace(/<sc-for list="\{\{\s*([\w.]+)\s*\}\}" as="(\w+)"[^>]*>([\s\S]*?)<\/sc-for>/g, (m, list, as, inner) =>
+    (lookup(ctx, list) || []).map((item, i) => holes(inner, Object.assign({}, ctx, { [as]: item, $index: i }))).join(''));
+}
+function ifs(text, ctx) {
+  return text.replace(/<sc-if value="\{\{\s*([\w.]+)\s*\}\}"[^>]*>([\s\S]*?)<\/sc-if>/g, (m, cond, inner) => (lookup(ctx, cond) ? inner : ''));
+}
+const comp = new Component();
+const params = new URLSearchParams(location.search);
+const wanted = (params.get('lang') || (navigator.language || 'it').slice(0, 2)).toLowerCase();
+comp.props.lang = ['it', 'en', 'es', 'de'].includes(wanted) ? wanted : 'it';
+function render() {
+  const active = document.activeElement && document.activeElement.id;
+  const saved = {};
+  ROOT.querySelectorAll('input[id], select[id]').forEach((el) => { saved[el.id] = el.type === 'checkbox' ? el.checked : el.value; });
+  handlers = [];
+  const vals = comp.renderVals();
+  ROOT.innerHTML = holes(ifs(fors(TPL, vals), vals), vals);
+  document.documentElement.lang = vals.lang;
+  ROOT.querySelectorAll('select[value]').forEach((el) => { el.value = el.getAttribute('value'); });
+  ROOT.querySelectorAll('input[id], select[id]').forEach((el) => {
+    if (!(el.id in saved) || el.id === 'lingua') return;
+    if (el.type === 'checkbox') el.checked = saved[el.id]; else el.value = saved[el.id];
+  });
+  ROOT.querySelectorAll('[data-h]').forEach((el) => {
+    let ev = el.dataset.ev;
+    if (ev === 'change' && el.tagName === 'INPUT') ev = 'input';
+    const fn = handlers[Number(el.dataset.h)];
+    if (typeof fn === 'function') el.addEventListener(ev, fn);
+  });
+  if (active) { const el = document.getElementById(active); if (el) el.focus(); }
+}
+render();
+
+</script>
+</body>
+</html>
