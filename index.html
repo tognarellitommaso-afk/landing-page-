@@ -5,17 +5,176 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ricontatta – Nessun preventivo resta senza risposta</title>
 <meta name="description" content="Ti dice chi ricontattare oggi e ti prepara il messaggio su WhatsApp, Instagram ed email. Per agenzie e consulenti di viaggio.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%230E6B5C'/%3E%3Cg transform='translate(8 8) scale(.8333)' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 12a8 8 0 1 1-3.2-6.4'/%3E%3Cpath d='M21 4v5h-5'/%3E%3C/g%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ricontatta – Nessun preventivo resta senza risposta">
+<meta property="og:description" content="Ti dice chi ricontattare oggi e ti prepara il messaggio su WhatsApp, Instagram ed email. Per agenzie e consulenti di viaggio.">
+<!-- Immagine di anteprima quando il link viene condiviso: [DA COMPLETARE].
+     Servono uno screenshot (es. immagini/hero.png) e l'indirizzo completo del sito. Poi aggiungi:
+     <meta property="og:image" content="INDIRIZZO-COMPLETO-DEL-SITO/immagini/hero.png"> -->
+
+<!-- ===== Spazio per Meta Pixel e Google Analytics =====
+     Prima di incollarli: aggiorna l'informativa privacy e aggiungi un banner
+     per il consenso ai cookie (oggi la pagina non usa cookie). -->
+<!-- Meta Pixel: incolla qui -->
+<!-- Google Analytics: incolla qui -->
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <style>
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:#F5F6F3}
 a{color:#0E6B5C}a:hover{color:#0A5246}
 input,select,button{font-family:inherit}
 .row-d:empty{display:none}
-input:focus,select:focus,button:focus-visible{outline:3px solid #9FD6CA;outline-offset:1px}
+input:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid #9FD6CA;outline-offset:1px}
 .cmp{border-collapse:separate;border-spacing:0;overflow:clip;border:1px solid #DDE2DE;border-radius:16px;background:#FFFFFF}
 .cmp th,.cmp td{border-bottom:1px solid #E4E8E5;padding:16px 20px;text-align:left;vertical-align:top;font-size:16px;line-height:1.45}
 .cmp tbody tr:last-child th,.cmp tbody tr:last-child td{border-bottom:0}
+.h1{font-size:clamp(38px,7vw,56px)}
+.h2{font-size:clamp(30px,5.2vw,44px)}
+/* Menu fisso */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(245,246,243,.97);border-bottom:1px solid #E4E8E5}
+.nav-in{max-width:1120px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.nav-links{display:flex;align-items:center;gap:20px}
+.nav-links .lnk{font-weight:500;font-size:15px}
+.menu-btn{display:none;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid #A9B5B0;border-radius:12px;background:#FFFFFF;cursor:pointer;color:#13211C}
+@media (max-width:1023px){
+  .menu-btn{display:inline-flex}
+  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:4px;padding:12px 24px 24px;background:#F5F6F3;border-bottom:1px solid #DDE2DE;box-shadow:0 16px 24px -20px rgba(19,33,28,.4)}
+  .nav-links.open{display:flex}
+  .nav-links .lnk{display:flex;align-items:center;min-height:48px;font-size:17px}
+  .nav-links .cta{justify-content:center;margin-top:8px}
+}
+/* Icone e riquadri al posto di screenshot e video */
+.ico{flex:none;width:36px;height:36px;border-radius:10px;background:#DCEDE8;display:flex;align-items:center;justify-content:center}
+.ico.warm{background:#F6E6D6}
+.shot{aspect-ratio:4/3;box-sizing:border-box;padding:24px;border-radius:16px;border:2px dashed #A9B5B0;background:#DDE2DE;color:#3E4C47;display:flex;align-items:center;justify-content:center;text-align:center;font-size:15px;font-weight:600;line-height:1.45}
+.shot.dark{background:#3A4743;border-color:#5C6B66;color:#D5DDDA}
+/* Mockup di computer, portatile, tablet e telefono (misure in cqw: si adattano alla larghezza) */
+.mock{position:relative;width:100%;container-type:inline-size;isolation:isolate}
+.mock *{box-sizing:border-box}
+.mock .dev{position:absolute;display:flex;background:linear-gradient(150deg,#3A4843,#101815 55%);box-shadow:inset 0 0 0 .18cqw rgba(255,255,255,.1),0 3cqw 6cqw -2.6cqw rgba(19,33,28,.6)}
+.mock .scr{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;overflow:hidden;background:linear-gradient(160deg,#FFFFFF 0%,#E6F2EE 100%);color:#13211C}
+.mock .bar{flex:none;display:flex;align-items:center;gap:.5em;padding:.6em .8em;background:#FFFFFF;border-bottom:1px solid #E4E8E5;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;white-space:nowrap}
+.mock .lg{flex:none;width:1.7em;height:1.7em;border-radius:.45em;background:#0E6B5C;display:flex;align-items:center;justify-content:center}
+.mock .lg svg{width:62%;height:62%}
+.mock .mid{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5em;padding:.6em;text-align:center}
+.mock .mid .lg{width:2.6em;height:2.6em;border-radius:.6em}
+.mock .big{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;line-height:1.05;letter-spacing:-.01em;overflow-wrap:anywhere}
+.mock .sub{font-weight:600;line-height:1.3;color:#0B4F44}
+.mock .neck{position:absolute;background:linear-gradient(90deg,#A9B5B0,#D5DDDA 50%,#A9B5B0)}
+.mock .foot{position:absolute;border-radius:1cqw 1cqw .4cqw .4cqw;background:#A9B5B0}
+.mock .base{position:absolute;border-radius:0 0 3cqw 3cqw / 0 0 1.6cqw 1.6cqw;background:linear-gradient(#F1F4F2,#BCC6C2 55%,#8C9893);box-shadow:0 1.4cqw 2.4cqw -1.2cqw rgba(19,33,28,.5)}
+.mock .base::before{content:"";position:absolute;left:42%;right:42%;top:0;height:45%;border-radius:0 0 1cqw 1cqw;background:#8C9A95}
+.mock .cam{position:absolute;left:50%;transform:translateX(-50%);border-radius:99px;background:#1B2622;z-index:1}
+.mock.on-dark .dev{background:linear-gradient(150deg,#44544E,#0B1411 55%);box-shadow:inset 0 0 0 .18cqw rgba(255,255,255,.14),0 0 0 .2cqw #4A5D56,0 3cqw 6cqw -2cqw rgba(0,0,0,.75)}
+/* Al passaggio del mouse il dispositivo davanti si solleva */
+.mock .dev{transition:transform .4s ease}
+.mock:hover > .dev:last-of-type{transform:translateY(-1.2cqw) rotate(-1deg)}
+/* Contenuto degli schermi interattivi (misure in em: seguono la grandezza dello schermo) */
+.mock .body{flex:1;min-height:0;display:flex;flex-direction:column;gap:.6em;padding:.9em;overflow:hidden}
+.mock .hd{display:flex;align-items:center;justify-content:space-between;gap:.5em;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:1.25em}
+.mock .pill{font-family:Inter,system-ui,sans-serif;font-size:.7em;font-weight:600;min-width:1.6em;text-align:center;padding:.25em .6em;border-radius:99px;background:#0E6B5C;color:#FFFFFF}
+.mock .nm{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mock .ds{font-size:.85em;color:#55635E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mock .card{background:#FFFFFF;border:1px solid #E4E8E5;border-radius:.6em;padding:.7em .8em}
+.mock .av{flex:none;width:2em;height:2em;border-radius:50%;background:#F6E6D6;color:#8A4B14;font-weight:700;display:flex;align-items:center;justify-content:center}
+.mock .mk-row{display:flex;align-items:center;gap:.7em;padding:.6em .7em;border-radius:.6em;background:#FFFFFF;border:1px solid #E4E8E5;cursor:pointer;transition:background .25s,border-color .25s}
+.mock .mk-row:hover{border-color:#9FD6CA}
+.mock .mk-row .ck{flex:none;width:1.4em;height:1.4em;border-radius:50%;border:.14em solid #A9B5B0;display:flex;align-items:center;justify-content:center}
+.mock .mk-row .ck svg{width:72%;height:72%;opacity:0}
+.mock .mk-row.on{background:#E6F2EE;border-color:#9FD6CA}
+.mock .mk-row.on .ck{background:#0E6B5C;border-color:#0E6B5C;animation:mkpop .35s ease-out}
+.mock .mk-row.on .ck svg{opacity:1}
+.mock .mk-row.on .nm{text-decoration:line-through;color:#55635E}
+.mock .mk-tag{flex:none;margin-left:auto;font-size:.8em;font-weight:600;padding:.25em .65em;border-radius:99px;background:#F6E6D6;color:#8A4B14;white-space:nowrap}
+.mock .mk-row.on .mk-tag{background:#DCEDE8;color:#0B4F44}
+.mock .prog{display:block;width:9em;height:.55em;margin-top:.4em;border-radius:99px;background:#DDE2DE;overflow:hidden}
+.mock .prog i{display:block;height:100%;background:#0E6B5C}
+.mock .lc{padding:.25em .7em;border-radius:99px;border:1px solid #C9D3CF;background:#FFFFFF;font-size:.85em;font-weight:600;cursor:pointer}
+.mock .lc.on{background:#0E6B5C;border-color:#0E6B5C;color:#FFFFFF}
+.mock .ph-hd{flex:none;display:flex;align-items:center;gap:.6em;padding:.7em .8em;color:#FFFFFF;transition:background .3s}
+.mock .chat{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:flex-end;gap:.6em;padding:.8em .7em;overflow:hidden}
+.mock .bub{max-width:88%;padding:.6em .75em;border-radius:.9em;line-height:1.35;background:#FFFFFF;box-shadow:0 .1em .2em rgba(19,33,28,.12)}
+.mock .bub.in{align-self:flex-start;border-bottom-left-radius:.2em}
+.mock .bub.out{align-self:flex-end;background:#D9F5E3;border-bottom-right-radius:.2em;animation:mkpop .45s ease-out}
+.mock .tick{display:block;margin-top:.3em;text-align:right;font-size:.8em;color:#55635E}
+.mock .tick b{font-weight:700;animation:mkread .3s 1.2s forwards}
+.mock .inp{flex:none;display:flex;align-items:center;gap:.5em;padding:.5em .6em .9em;background:#FFFFFF;border-top:1px solid #E4E8E5}
+.mock .inp > span:first-child{flex:1;min-width:0;min-height:2.3em;padding:.5em .8em;box-sizing:border-box;border-radius:99px;background:#F5F6F3;color:#55635E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mock .go{flex:none;width:2.3em;height:2.3em;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.mock .sbtn{align-self:flex-start;padding:.6em 1.1em;border-radius:99px;color:#FFFFFF;font-weight:600;cursor:pointer;transition:filter .2s}
+.mock .sbtn:hover,.mock .go:hover{filter:brightness(1.12)}
+.mock .clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.mock .mk-fade{animation:mkfade .4s ease-out}
+.mock .mk-pop{animation:mkpop .45s ease-out}
+@keyframes mkpop{from{opacity:0;transform:translateY(.6em) scale(.9)}to{opacity:1;transform:none}}
+@keyframes mkfade{from{opacity:.2}to{opacity:1}}
+@keyframes mkread{to{color:#2F7BD8}}
+/* Luce di sfondo e ombra a terra */
+.mock::before{content:"";position:absolute;inset:-8% -6% -4%;z-index:-1;background:radial-gradient(closest-side,rgba(14,107,92,.2),rgba(14,107,92,0));pointer-events:none}
+.mock.on-dark::before{background:radial-gradient(closest-side,rgba(159,214,202,.2),rgba(159,214,202,0))}
+.mock .gshadow{position:absolute;z-index:-1;height:3cqw;border-radius:50%;background:radial-gradient(closest-side,rgba(19,33,28,.38),rgba(19,33,28,0))}
+.mock.on-dark .gshadow{background:radial-gradient(closest-side,rgba(0,0,0,.65),rgba(0,0,0,0))}
+/* Interfaccia dell'app dentro gli schermi */
+.mock .app{flex:1;min-height:0;display:flex}
+.mock .side{flex:none;width:3.4em;display:flex;flex-direction:column;align-items:center;gap:.8em;padding:.9em 0;background:#13211C}
+.mock .side .lg{width:2em;height:2em;margin-bottom:.4em}
+.mock .side i{display:flex;align-items:center;justify-content:center;width:2.1em;height:2.1em;border-radius:.55em;color:#8FA39C}
+.mock .side i.on{background:rgba(159,214,202,.18);color:#9FD6CA}
+.mock .side i svg{width:58%;height:58%}
+.mock .main{flex:1;min-width:0;display:flex;flex-direction:column;gap:.8em;padding:1em 1.1em;overflow:hidden;background:#F5F6F3}
+.mock .top{display:flex;align-items:center;justify-content:space-between;gap:.6em}
+.mock .ttl{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:1.35em;line-height:1.1}
+.mock .muted{color:#55635E;font-size:.85em}
+.mock .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6em}
+.mock .kpi{display:flex;flex-direction:column;gap:.2em;padding:.65em .8em;border-radius:.7em;background:#FFFFFF;border:1px solid #E4E8E5}
+.mock .kpi b{font-family:'Bricolage Grotesque',sans-serif;font-size:1.8em;line-height:1;color:#0E6B5C}
+.mock .kpi span{font-size:.78em;color:#55635E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mock .lrow{display:flex;align-items:center;gap:.6em;padding:.55em .7em;border-radius:.6em;background:#FFFFFF;border:1px solid #E4E8E5}
+.mock .lrow.sel{border-color:#0E6B5C;box-shadow:0 0 0 .15em rgba(14,107,92,.18)}
+.mock .avc{flex:none;width:2.1em;height:2.1em;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#FFFFFF;font-weight:700;font-size:.85em}
+.mock .chi{flex:none;width:1.55em;height:1.55em;border-radius:.45em;display:flex;align-items:center;justify-content:center}
+.mock .chi svg{display:none;width:66%;height:66%}
+.mock .chi.wa .g-wa,.mock .chi.ig .g-ig,.mock .chi.em .g-em{display:block}
+.mock .chi.wa{background:#1FA855}
+.mock .chi.ig{background:linear-gradient(45deg,#F58529,#DD2A7B 55%,#8134AF)}
+.mock .chi.em{background:#2F6FD8}
+.mock .day{flex:none;padding:.25em .6em;border-radius:99px;background:#F6E6D6;color:#8A4B14;font-size:.75em;font-weight:600;white-space:nowrap}
+.mock .btn{display:inline-flex;align-items:center;justify-content:center;gap:.4em;padding:.55em 1em;border-radius:99px;background:#0E6B5C;color:#FFFFFF;font-weight:600;white-space:nowrap}
+.mock .btn.ghost{background:#FFFFFF;color:#13211C;border:1px solid #C9D3CF}
+.mock .ai{align-self:flex-start;display:inline-flex;align-items:center;gap:.35em;padding:.25em .65em;border-radius:99px;background:#EDE7FB;color:#5B3FB0;font-size:.78em;font-weight:700;white-space:nowrap}
+.mock .ai svg{width:1.1em;height:1.1em}
+.mock .fld{display:grid;grid-template-columns:7.5em minmax(0,1fr);align-items:center;gap:.5em;padding:.5em .75em;border-radius:.55em;background:#FFFFFF;border:1px solid #E4E8E5}
+.mock .fld > span{color:#55635E;font-size:.82em}
+.mock .fld b{font-weight:600;display:flex;align-items:center;gap:.4em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mock .ring{width:9em;height:9em;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.mock .ring > span{width:7.1em;height:7.1em;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center}
+.mock .ring b{font-family:'Bricolage Grotesque',sans-serif;font-size:3.4em;line-height:1;color:#0E6B5C}
+.mock .bars{flex:1;min-height:2em;display:flex;align-items:flex-end;gap:.5em}
+.mock .bars i{flex:1;height:30%;border-radius:.3em .3em 0 0;background:#DCEDE8}
+.mock .bars i.on{background:#0E6B5C}
+.mock .mail{flex:1;min-height:0;display:flex;flex-direction:column;gap:.6em;padding:1em;background:#FFFFFF;overflow:hidden}
+/* Notifiche ed etichette sopra i dispositivi */
+.mock .float{position:absolute;z-index:3;display:flex;align-items:center;gap:.7em;padding:.75em .95em;border-radius:.9em;background:#FFFFFF;color:#13211C;box-shadow:0 1.2em 2.4em -1em rgba(19,33,28,.5),0 0 0 1px rgba(19,33,28,.06)}
+.mock .tag{position:absolute;z-index:3;padding:.5em 1.05em;border-radius:99px;background:#0E6B5C;color:#FFFFFF;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;white-space:nowrap;box-shadow:0 .8em 1.6em -.8em rgba(19,33,28,.55)}
+.mock.on-dark .tag{background:#9FD6CA;color:#13211C}
+/* Entrata animata quando il mockup arriva sullo schermo (una volta sola) */
+.mock .float,.mock .fill{animation:mkrise .6s ease-out both;animation-play-state:paused}
+.mock.in .float,.mock.in .fill{animation-play-state:running}
+.mock.seen .float,.mock.seen .fill{animation:none}
+@keyframes mkrise{from{opacity:0;transform:translateY(.8em)}to{opacity:1;transform:none}}
+/* Pulsanti sotto i mockup */
+.mk-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:24px}
+.mk-hint{width:100%;margin:0 0 2px;font-size:15px;line-height:1.5;color:#C9D3CF}
+.mk-chip{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #5C6B66;background:transparent;color:#E3EAE7;font-size:15px;font-weight:600;cursor:pointer}
+.mk-chip:hover{border-color:#9FD6CA}
+.mk-chip.on{background:#24453C;border:2px solid #9FD6CA;color:#FFFFFF}
+.mk-btn{min-height:48px;padding:0 22px;border-radius:999px;border:0;background:#9FD6CA;color:#13211C;font-size:16px;font-weight:600;cursor:pointer}
+.mk-btn:hover{background:#BDE5DC}
+@media (prefers-reduced-motion:reduce){.mock *,.mock{animation:none!important;transition:none!important}.mock .tick b{color:#2F7BD8}}
 </style>
 </head>
 <body>
@@ -23,88 +182,366 @@ input:focus,select:focus,button:focus-visible{outline:3px solid #9FD6CA;outline-
 <script type="text/template" id="tpl">
 <div lang="{{ lang }}" style="font-family: Inter, system-ui, sans-serif; color: #13211C; background: #F5F6F3; width: 100%; min-height: 100vh">
 
-<header style="max-width: 1120px; margin: 0 auto; padding: 24px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
-<div style="display: flex; align-items: center; gap: 10px">
-<div style="flex: none; width: 36px; height: 36px; border-radius: 10px; background: {{accent}}; display: flex; align-items: center; justify-content: center">
+<header class="topbar">
+<div class="nav-in">
+<a href="#inizio" style="display: flex; align-items: center; gap: 10px; color: #13211C; text-decoration: none">
+<span style="flex: none; width: 36px; height: 36px; border-radius: 10px; background: {{accent}}; display: flex; align-items: center; justify-content: center">
 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 1 1-3.2-6.4"></path><path d="M21 4v5h-5"></path></svg>
-</div>
+</span>
 <span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 22px">Ricontatta</span>
-</div>
-<nav style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center">
+</a>
+<button id="menu-btn" class="menu-btn" type="button" aria-controls="menu" aria-expanded="{{ menuExp }}" aria-label="{{ t.menuLbl }}" onClick="{{ toggleMenu }}">
+<svg aria-hidden="true" style="display: {{ iconOpen }}" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+<svg aria-hidden="true" style="display: {{ iconClose }}" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+</button>
+<nav id="menu" class="{{ menuCls }}" aria-label="{{ t.menuLbl }}">
 <div style="display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 6px 0 12px; border-radius: 999px; border: 1px solid #A9B5B0; background: #FFFFFF">
 <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3E4C47" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18"></path><path d="M12 3a14 14 0 0 1 0 18"></path><path d="M12 3a14 14 0 0 0 0 18"></path></svg>
-<select id="lingua" aria-label="{{ t.langLabel }}" value="{{ lang }}" onChange="{{ setLang }}" style="min-height: 40px; border: 0; background: transparent; font-size: 15px; font-weight: 600; color: #13211C; cursor: pointer"><option value="it">Italiano</option><option value="en">English</option><option value="es">Español</option><option value="de">Deutsch</option></select>
+<select id="lingua" aria-label="{{ t.langLabel }}" value="{{ lang }}" onChange="{{ setLang }}" style="flex: 1; min-height: 40px; border: 0; background: transparent; font-size: 15px; font-weight: 600; color: #13211C; cursor: pointer"><option value="it">Italiano</option><option value="en">English</option><option value="es">Español</option><option value="de">Deutsch</option></select>
 </div>
-<a href="#funzioni" style="font-weight: 500; font-size: 15px">{{ t.navFun }}</a>
-<a href="#ricontatta" style="font-weight: 500; font-size: 15px">Ricontatta</a>
-<a href="#offerte" style="font-weight: 500; font-size: 15px">{{ t.navPrezzi }}</a>
-<a href="#confronto" style="font-weight: 500; font-size: 15px">{{ t.navConf }}</a>
-<a href="#faq" style="font-weight: 500; font-size: 15px">FAQ</a>
-<a href="#iscriviti" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; background: #13211C; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 15px">{{ t.navCta }}</a>
+<a class="lnk" href="#funzioni" onClick="{{ closeMenu }}">{{ t.navFun }}</a>
+<a class="lnk" href="#offerte" onClick="{{ closeMenu }}">{{ t.navPrezzi }}</a>
+<a class="lnk" href="#confronto" onClick="{{ closeMenu }}">{{ t.navConf }}</a>
+<a class="lnk" href="#faq" onClick="{{ closeMenu }}">FAQ</a>
+<a class="cta" href="#iscriviti" onClick="{{ closeMenu }}" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; background: #13211C; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 15px">{{ t.navCta }}</a>
 </nav>
+</div>
 </header>
 
-<section style="max-width: 1120px; margin: 0 auto; padding: 48px 24px 80px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
-<div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
-<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 56px; line-height: 1.04; letter-spacing: -0.02em">{{ t.h1 }}</h1>
+<section id="inizio" style="max-width: 1120px; margin: 0 auto; padding: 48px 24px 80px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<h1 class="h1" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; line-height: 1.04; letter-spacing: -0.02em">{{ t.h1 }}</h1>
 <p style="margin: 0; font-size: 21px; font-weight: 600; line-height: 1.45; color: #0B4F44">{{ t.tagline }}</p>
-<div style="display: flex; flex-wrap: wrap; gap: 10px">
-<sc-for list="{{ t.chips }}" as="chip" hint-placeholder-count="3"><span style="padding: 8px 14px; border-radius: 999px; background: #DCEDE8; font-size: 15px; font-weight: 600; color: #0B4F44">{{ chip }}</span></sc-for>
-</div>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px">
+<li style="display: flex; gap: 12px; align-items: center; font-size: 17px; line-height: 1.45; font-weight: 500"><span class="ico"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B4F44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span>{{ t.b1 }}</li>
+<li style="display: flex; gap: 12px; align-items: center; font-size: 17px; line-height: 1.45; font-weight: 500"><span class="ico"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B4F44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path><path d="M8.5 12h7"></path></svg></span>{{ t.b2 }}</li>
+<li style="display: flex; gap: 12px; align-items: center; font-size: 17px; line-height: 1.45; font-weight: 500"><span class="ico"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B4F44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"></path><path d="M22 2 15 22l-4-9-9-4 20-7z"></path></svg></span>{{ t.b3 }}</li>
+</ul>
+<div style="display: flex; flex-direction: column; gap: 12px">
 <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center">
 <a href="#iscriviti" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; border-radius: 999px; background: {{accent}}; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 17px">{{ t.ctaFounder }}</a>
 <a href="#offerte" style="font-size: 16px; font-weight: 500">{{ t.ctaPrices }}</a>
 </div>
+<p style="margin: 0; font-size: 14px; color: #55635E">{{ t.heroNote }}</p>
 </div>
-<div style="flex: 1 1 380px; min-width: 0; background: #FFFFFF; border: 1px solid #DDE2DE; border-radius: 20px; padding: 24px; box-shadow: 0 24px 48px -28px rgba(19,33,28,0.35); display: flex; flex-direction: column; gap: 12px">
-<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px">
-<p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 20px">{{ t.cardTitle }}</p>
-<p style="margin: 0; font-size: 14px; color: #55635E">{{ t.example }}</p>
 </div>
-<sc-for list="{{ t.rows }}" as="row" hint-placeholder-count="3">
-<div style="display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border-radius: 12px; background: #F5F6F3">
-<div style="display: flex; justify-content: space-between; gap: 12px"><span style="font-weight: 600">{{ row.n }}</span><span style="font-size: 13px; font-weight: 600; color: {{ row.c }}; text-align: right">{{ row.s }}</span></div>
-<span class="row-d" style="font-size: 14px; color: #55635E">{{ row.d }}</span>
+<div style="flex: 1.6 1 460px; min-width: 0">
+<div class="mock" data-mk="hero" role="img" aria-label="{{ t.mk.alt1 }}" style="aspect-ratio: 100 / 71">
+<div class="gshadow" style="left: 12cqw; top: 59cqw; width: 56cqw"></div>
+<div class="gshadow" style="left: 67cqw; top: 69cqw; width: 35cqw"></div>
+<div class="dev" style="left: 0; top: 2cqw; width: 80cqw; height: 51cqw; border-radius: 1.8cqw; padding: 1.3cqw 1.3cqw 3.2cqw">
+<div class="scr" style="border-radius: .5cqw; font-size: 1.3cqw; background: #F5F6F3">
+<div class="app">
+<div class="side"><span class="lg"><svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 1 1-3.2-6.4"></path><path d="M21 4v5h-5"></path></svg></span><i class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"></rect><path d="M4 10h16M9 3v4M15 3v4"></path></svg></i><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13l2.5-8h11L20 13v6H4z"></path><path d="M4 13h5l1 2h4l1-2h5"></path></svg></i><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"></circle><path d="M3 20a6 6 0 0 1 12 0"></path><path d="M16 4.5a3.5 3.5 0 0 1 0 7M21 20a6 6 0 0 0-4-5.6"></path></svg></i><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg></i></div>
+<div class="main">
+<div class="top"><span style="display: flex; flex-direction: column; gap: .2em"><span class="ttl">{{ t.mk.hi }}</span><span class="muted">Ricontatta · {{ t.mk.date }}</span></span><span class="avc" style="background: #0E6B5C">L</span></div>
+<div class="kpis"><div class="kpi"><b>3</b><span>{{ t.mk.k1 }}</span></div><div class="kpi"><b>2</b><span>{{ t.mk.k2 }}</span></div><div class="kpi"><b>8</b><span>{{ t.mk.k3 }}</span></div></div>
+<div class="top"><span style="font-weight: 700">{{ t.mk.listT }}</span><span class="pill">3</span></div>
+<sc-for list="{{ mkStatic }}" as="r" hint-placeholder-count="3"><div class="lrow"><span class="avc" style="background: {{ r.av }}">{{ r.ini }}</span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: .1em"><span class="nm">{{ r.n }}</span><span class="ds">{{ r.d }}</span></span><span class="chi {{ r.ch }}"><svg class="g-wa" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg><svg class="g-ig" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2"><rect x="4" y="4" width="16" height="16" rx="5"></rect><circle cx="12" cy="12" r="3.6"></circle></svg><svg class="g-em" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg></span><span class="day">{{ r.day }}</span><span class="btn" style="font-size: .8em">{{ t.mk.msgT }}</span></div></sc-for>
+<div class="card" style="flex: 1; min-height: 0; display: flex; flex-direction: column; gap: .5em"><span style="display: flex; justify-content: space-between; gap: .5em"><b>{{ t.mk.k3 }}</b><span class="muted">+8</span></span><div class="bars"><i style="height: 25%"></i><i style="height: 40%"></i><i style="height: 35%"></i><i style="height: 55%"></i><i style="height: 50%"></i><i style="height: 70%"></i><i class="on" style="height: 95%"></i></div></div>
 </div>
-</sc-for>
-<div style="padding: 16px; border-radius: 12px; border: 1px dashed #9FB8B0; display: flex; flex-direction: column; gap: 8px">
-<span style="font-size: 13px; font-weight: 600; color: #0E6B5C">{{ t.msgLabel }}</span>
-<span style="font-size: 15px; line-height: 1.5">{{ t.msg }}</span>
+</div>
+</div>
+</div>
+<div class="neck" style="left: 34cqw; top: 53cqw; width: 12cqw; height: 6.5cqw"></div>
+<div class="foot" style="left: 26cqw; top: 59.5cqw; width: 28cqw; height: 1.6cqw"></div>
+<div class="dev" style="left: 70cqw; top: 31cqw; width: 30cqw; height: 39cqw; border-radius: 2.6cqw; padding: 1.4cqw">
+<div class="scr" style="border-radius: .9cqw; font-size: 1.2cqw; background: #F5F6F3">
+<div class="bar"><span class="lg"><svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 1 1-3.2-6.4"></path><path d="M21 4v5h-5"></path></svg></span>Ricontatta</div>
+<div class="main" style="gap: .75em">
+<div style="display: flex; align-items: center; gap: .6em"><span class="avc" style="background: #C4622D">R</span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: .1em"><span class="nm">{{ t.mk.family }}</span><span class="ds">{{ t.mk.trip2 }}</span></span><span class="chi wa"><svg class="g-wa" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg></span></div>
+<span class="day" style="align-self: flex-start">{{ mkStatic.0.day }}</span>
+<div class="card" style="display: flex; flex-direction: column; gap: .55em"><span class="ai"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 6.3 6.3 2.2-6.3 2.2L12 19l-2.2-6.3-6.3-2.2 6.3-2.2z"></path></svg>{{ t.mk.aiWrote }}</span><span style="line-height: 1.45">{{ t.mk.sendOut }}</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: .5em; margin-top: auto"><span class="btn">{{ t.mk.sendVia }} WhatsApp</span><span class="btn ghost">{{ t.mk.edit }}</span></div>
+</div>
+</div>
+</div>
+<span class="float" style="left: 1cqw; top: 54cqw; font-size: 1.3cqw"><span class="chi ig" style="width: 2.4em; height: 2.4em; border-radius: .7em"><svg class="g-ig" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2"><rect x="4" y="4" width="16" height="16" rx="5"></rect><circle cx="12" cy="12" r="3.6"></circle></svg></span><span style="display: flex; flex-direction: column; gap: .2em"><b>{{ t.mk.newFrom }} Instagram</b><span class="muted">{{ mkStatic.1.n }} · {{ t.mk.honey }}</span></span><span class="ai"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 6.3 6.3 2.2-6.3 2.2L12 19l-2.2-6.3-6.3-2.2 6.3-2.2z"></path></svg>{{ t.mk.aiFilled }}</span></span>
+</div>
+</div>
+</section>
+
+<section id="problema" style="background: #FFFFFF; border-top: 1px solid #E4E8E5; border-bottom: 1px solid #E4E8E5">
+<div style="max-width: 1120px; margin: 0 auto; padding: 88px 24px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 16px; max-width: 760px">
+<p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #8A4B14">{{ t.probEyebrow }}</p>
+<h2 class="h2" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; line-height: 1.1">{{ t.probTitle }}</h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px">
+<div style="padding: 28px; border-radius: 16px; background: #FBF6F1; border: 1px solid #EEDFD0; display: flex; flex-direction: column; gap: 12px">
+<span class="ico warm"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8A4B14" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"></rect><rect x="14" y="3" width="7" height="7" rx="2"></rect><rect x="3" y="14" width="7" height="7" rx="2"></rect><path d="M17.5 14v7M14 17.5h7"></path></svg></span>
+<h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 600">{{ t.probs.0.t }}</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #3E4C47">{{ t.probs.0.d }}</p>
+</div>
+<div style="padding: 28px; border-radius: 16px; background: #FBF6F1; border: 1px solid #EEDFD0; display: flex; flex-direction: column; gap: 12px">
+<span class="ico warm"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8A4B14" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h12M6 22h12"></path><path d="M7 2v4a5 5 0 0 0 10 0V2"></path><path d="M7 22v-4a5 5 0 0 1 10 0v4"></path></svg></span>
+<h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 600">{{ t.probs.1.t }}</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #3E4C47">{{ t.probs.1.d }}</p>
+</div>
+<div style="padding: 28px; border-radius: 16px; background: #FBF6F1; border: 1px solid #EEDFD0; display: flex; flex-direction: column; gap: 12px">
+<span class="ico warm"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8A4B14" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path><path d="M10 10l4 4M14 10l-4 4"></path></svg></span>
+<h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 600">{{ t.probs.2.t }}</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #3E4C47">{{ t.probs.2.d }}</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="soluzione" style="max-width: 1120px; margin: 0 auto; padding: 88px 24px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+<div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #0E6B5C">{{ t.solEyebrow }}</p>
+<h2 class="h2" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; line-height: 1.1">{{ t.solTitle }}</h2>
+</div>
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 20px">
+<sc-for list="{{ t.sols }}" as="so" hint-placeholder-count="3"><li style="display: flex; gap: 14px; align-items: flex-start"><span class="ico"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B4F44" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><div style="display: flex; flex-direction: column; gap: 4px"><span style="font-weight: 600; font-size: 18px">{{ so.t }}</span><span style="font-size: 16px; line-height: 1.55; color: #3E4C47">{{ so.d }}</span></div></li></sc-for>
+</ol>
+</div>
+<div style="flex: 1 1 400px; min-width: 0">
+<div class="mock" data-mk="sol" role="img" aria-label="{{ t.mk.alt2 }}" style="aspect-ratio: 100 / 61">
+<div class="gshadow" style="left: 4cqw; top: 51cqw; width: 72cqw"></div>
+<div class="gshadow" style="left: 74cqw; top: 55cqw; width: 27cqw"></div>
+<div class="dev" style="left: 3cqw; top: 5cqw; width: 72cqw; height: 45cqw; border-radius: 1.8cqw 1.8cqw .4cqw .4cqw; padding: 1.5cqw 1.3cqw 1.7cqw">
+<span class="cam" style="top: .45cqw; width: .7cqw; height: .7cqw; background: #3A4743"></span>
+<div class="scr" style="border-radius: .5cqw; font-size: 1.15cqw; background: #F5F6F3">
+<div class="app">
+<div class="side"><span class="lg"><svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 1 1-3.2-6.4"></path><path d="M21 4v5h-5"></path></svg></span><i class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"></rect><path d="M4 10h16M9 3v4M15 3v4"></path></svg></i><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13l2.5-8h11L20 13v6H4z"></path><path d="M4 13h5l1 2h4l1-2h5"></path></svg></i><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"></circle><path d="M3 20a6 6 0 0 1 12 0"></path><path d="M16 4.5a3.5 3.5 0 0 1 0 7M21 20a6 6 0 0 0-4-5.6"></path></svg></i><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg></i></div>
+<div class="main">
+<div class="top"><span class="ttl">{{ t.mk.listT }}</span><span class="avc" style="background: #0E6B5C">L</span></div>
+<div style="flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: .8em">
+<div style="display: flex; flex-direction: column; gap: .5em"><sc-for list="{{ mkStatic }}" as="r" hint-placeholder-count="3"><div class="{{ r.selCls }}"><span class="avc" style="background: {{ r.av }}">{{ r.ini }}</span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: .1em"><span class="nm">{{ r.n }}</span><span class="ds">{{ r.day }}</span></span><span class="chi {{ r.ch }}"><svg class="g-wa" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg><svg class="g-ig" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2"><rect x="4" y="4" width="16" height="16" rx="5"></rect><circle cx="12" cy="12" r="3.6"></circle></svg><svg class="g-em" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg></span></div></sc-for></div>
+<div class="card" style="display: flex; flex-direction: column; gap: .6em">
+<div style="display: flex; align-items: center; gap: .5em"><span class="nm" style="flex: 1">{{ t.mk.family }}</span><span class="day">{{ mkStatic.0.day }}</span></div>
+<span class="ai"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 6.3 6.3 2.2-6.3 2.2L12 19l-2.2-6.3-6.3-2.2 6.3-2.2z"></path></svg>{{ t.mk.aiWrote }}</span>
+<span style="line-height: 1.45">{{ t.mk.sendOut }}</span>
+<div style="display: flex; flex-wrap: wrap; gap: .5em; margin-top: auto"><span class="btn">{{ t.mk.sendVia }} WhatsApp</span><span class="btn ghost">{{ t.mk.edit }}</span></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="base" style="left: 0; top: 50cqw; width: 78cqw; height: 2.6cqw"></div>
+<div class="dev" style="left: 76cqw; top: 9cqw; width: 23cqw; height: 47cqw; border-radius: 3.6cqw; padding: 1.1cqw">
+<span class="cam" style="top: 1.9cqw; width: 5.5cqw; height: 1.4cqw"></span>
+<div class="scr" style="border-radius: 2.6cqw; font-size: 1.1cqw; background: #ECE5DD">
+<div class="ph-hd" style="background: #167A42; padding-top: 3.2em"><svg viewBox="0 0 24 24" style="flex: none; width: 1.3em; height: 1.3em" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg><span class="avc" style="background: #C4622D; width: 2.2em; height: 2.2em">R</span><span style="display: flex; flex-direction: column; min-width: 0"><span class="nm" style="color: #FFFFFF">{{ t.mk.family }}</span><span style="font-size: .8em; opacity: .9">{{ t.mk.online }}</span></span></div>
+<div class="chat"><div class="bub out" style="animation: none">{{ t.mk.sendOut }}<span class="tick">09:12 <b style="color: #2F7BD8; animation: none">✓✓</b></span></div><div class="bub in">{{ t.mk.reply }}<span class="tick">09:26</span></div></div>
+<div class="inp"><span></span><span class="go" style="background: #167A42"><svg viewBox="0 0 24 24" width="60%" height="60%" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"></path><path d="M22 2 15 22l-4-9-9-4 20-7z"></path></svg></span></div>
+</div>
+</div>
+<span class="tag" style="left: 0; top: 0; font-size: 1.7cqw">{{ t.mk.sol }}</span>
+<span class="float" style="left: 2cqw; top: 51cqw; font-size: 1.3cqw"><span class="lg" style="width: 2.4em; height: 2.4em; border-radius: 50%; background: #1FA855"><svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span style="display: flex; flex-direction: column; gap: .2em"><b>{{ t.mk.won }}</b><span class="muted">{{ t.mk.trip }}</span></span></span>
 </div>
 </div>
 </section>
 
 <section id="funzioni" style="background: #13211C; color: #F5F6F3">
-<div style="max-width: 1120px; margin: 0 auto; padding: 88px 24px; display: flex; flex-direction: column; gap: 40px">
+<div style="max-width: 1120px; margin: 0 auto; padding: 88px 24px; display: flex; flex-direction: column; gap: 56px">
 <div style="display: flex; flex-direction: column; gap: 16px; max-width: 760px">
 <h2 style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #9FD6CA">{{ t.navFun }}</h2>
 <p style="margin: 0; font-size: 18px; line-height: 1.55; color: #C9D3CF">{{ t.fSub }}</p>
 </div>
-<p style="margin: 0; font-size: 15px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #9FD6CA">{{ t.fLaunch }}</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px">
-<sc-for list="{{ t.launch }}" as="f" hint-placeholder-count="2"><div style="padding: 24px; border-radius: 16px; background: #1D2E28; display: flex; flex-direction: column; gap: 10px"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 21px; font-weight: 600">{{ f.t }}</p><p style="margin: 0; font-size: 16px; line-height: 1.55; color: #C9D3CF">{{ f.d }}</p></div></sc-for>
+<div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: center; flex-direction: row-reverse">
+<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; font-weight: 600">{{ t.feat.0.t }}</h3>
+<p style="margin: 0; font-size: 17px; line-height: 1.55; color: #C9D3CF">{{ t.feat.0.pre }}<strong style="color: #FFFFFF; font-weight: 600">{{ t.feat.0.k }}</strong>{{ t.feat.0.post }}</p>
 </div>
-<p style="margin: 8px 0 0; font-size: 15px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #F2C49B">{{ t.fSoon }}</p>
+<div style="flex: 1 1 420px; min-width: 0">
+<div class="mock on-dark" data-mk="f0" role="img" aria-label="{{ t.mk.alt3 }}" style="aspect-ratio: 100 / 60">
+<div class="gshadow" style="left: 15cqw; top: 47cqw; width: 70cqw"></div>
+<div class="gshadow" style="left: 0; top: 55cqw; width: 26cqw"></div>
+<div class="gshadow" style="left: 80cqw; top: 54cqw; width: 21cqw"></div>
+<div class="dev" style="left: 19cqw; top: 6cqw; width: 62cqw; height: 40cqw; border-radius: 1.7cqw 1.7cqw .4cqw .4cqw; padding: 1.4cqw 1.2cqw 1.6cqw">
+<span class="cam" style="top: .42cqw; width: .65cqw; height: .65cqw; background: #3A4743"></span>
+<div class="scr" style="border-radius: .5cqw; font-size: 1.1cqw; background: #F5F6F3">
+<div class="app">
+<div class="side"><span class="lg"><svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 1 1-3.2-6.4"></path><path d="M21 4v5h-5"></path></svg></span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"></rect><path d="M4 10h16M9 3v4M15 3v4"></path></svg></i><i class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13l2.5-8h11L20 13v6H4z"></path><path d="M4 13h5l1 2h4l1-2h5"></path></svg></i><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"></circle><path d="M3 20a6 6 0 0 1 12 0"></path><path d="M16 4.5a3.5 3.5 0 0 1 0 7M21 20a6 6 0 0 0-4-5.6"></path></svg></i><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg></i></div>
+<div class="main" style="gap: .55em">
+<div class="top"><span class="ttl">{{ t.mk.newReq }}</span><span class="ai"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 6.3 6.3 2.2-6.3 2.2L12 19l-2.2-6.3-6.3-2.2 6.3-2.2z"></path></svg>{{ t.mk.aiFilled }}</span></div>
+<div class="fld fill" style="animation-delay: .2s"><span>{{ t.mk.fName }}</span><b>{{ t.mk.family }}</b></div>
+<div class="fld fill" style="animation-delay: .4s"><span>{{ t.mk.fDest }}</span><b>{{ t.mk.vDest }}</b></div>
+<div class="fld fill" style="animation-delay: .6s"><span>{{ t.mk.fWhen }}</span><b>{{ t.mk.vWhen }}</b></div>
+<div class="fld fill" style="animation-delay: .8s"><span>{{ t.mk.fPax }}</span><b>{{ t.mk.vPax }}</b></div>
+<div class="fld fill" style="animation-delay: 1s"><span>{{ t.mk.fBud }}</span><b>{{ t.mk.vBud }}</b></div>
+<div class="fld fill" style="animation-delay: 1.2s"><span>{{ t.mk.fCh }}</span><b><span class="chi wa"><svg class="g-wa" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg></span>WhatsApp</b></div>
+<span class="btn" style="align-self: flex-start; margin-top: auto">{{ t.mk.addList }}</span>
+</div>
+</div>
+</div>
+</div>
+<div class="base" style="left: 14cqw; top: 46cqw; width: 72cqw; height: 2.4cqw"></div>
+<div class="dev" style="left: 0; top: 20cqw; width: 25cqw; height: 36cqw; border-radius: 2.2cqw; padding: 1.2cqw">
+<div class="scr" style="border-radius: .7cqw; font-size: 1cqw; background: #FFFFFF">
+<div class="bar" style="font-family: Inter, system-ui, sans-serif; font-weight: 600"><span class="chi em"><svg class="g-em" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg></span>{{ t.mk.inbox }}</div>
+<div class="mail">
+<div style="display: flex; align-items: center; gap: .5em"><span class="avc" style="background: #2F6FD8">M</span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: .1em"><span class="nm">Marco T.</span><span class="ds">08:32</span></span></div>
+<b style="line-height: 1.3">{{ t.mk.mailSubj }}</b>
+<span style="line-height: 1.45; color: #3E4C47">{{ t.mk.mailBody }}</span>
+<span class="btn ghost" style="align-self: flex-start; margin-top: auto">{{ t.mk.paste }}</span>
+</div>
+</div>
+</div>
+<div class="dev" style="left: 81cqw; top: 14cqw; width: 19cqw; height: 40cqw; border-radius: 3cqw; padding: .9cqw">
+<span class="cam" style="top: 1.6cqw; width: 4.5cqw; height: 1.2cqw"></span>
+<div class="scr" style="border-radius: 2.2cqw; font-size: .95cqw; background: #ECE5DD">
+<div class="ph-hd" style="background: #167A42; padding-top: 3.2em"><svg viewBox="0 0 24 24" style="flex: none; width: 1.3em; height: 1.3em" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg><span class="avc" style="background: #C4622D; width: 2.2em; height: 2.2em">R</span><span style="display: flex; flex-direction: column; min-width: 0"><span class="nm" style="color: #FFFFFF">{{ t.mk.family }}</span><span style="font-size: .8em; opacity: .9">{{ t.mk.online }}</span></span></div>
+<div class="chat"><div class="bub in">{{ t.mk.waReq }}<span class="tick">08:47</span></div></div>
+<div class="inp"><span></span><span class="go" style="background: #167A42"><svg viewBox="0 0 24 24" width="60%" height="60%" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"></path><path d="M22 2 15 22l-4-9-9-4 20-7z"></path></svg></span></div>
+</div>
+</div>
+<span class="tag" style="left: 0; top: 0; font-size: 1.6cqw">{{ t.mk.funT }} · {{ t.mk.funS }}</span>
+</div>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: center; flex-direction: row">
+<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; font-weight: 600">{{ t.feat.1.t }}</h3>
+<p style="margin: 0; font-size: 17px; line-height: 1.55; color: #C9D3CF">{{ t.feat.1.pre }}<strong style="color: #FFFFFF; font-weight: 600">{{ t.feat.1.k }}</strong>{{ t.feat.1.post }}</p>
+</div>
+<div role="group" aria-label="{{ t.mk.listAlt }}" style="flex: 1 1 420px; min-width: 0">
+<div class="mock on-dark" style="aspect-ratio: 100 / 58">
+<div class="gshadow" style="left: 2cqw; top: 47cqw; width: 66cqw"></div>
+<div class="gshadow" style="left: 64cqw; top: 55cqw; width: 37cqw"></div>
+<div class="dev" style="left: 2cqw; top: 0; width: 63cqw; height: 45cqw; border-radius: 1.8cqw 1.8cqw .4cqw .4cqw; padding: 1.6cqw 1.4cqw 1.8cqw">
+<span class="cam" style="top: .5cqw; width: .7cqw; height: .7cqw; background: #3A4743"></span>
+<div class="scr" style="border-radius: .5cqw; font-size: 1.42cqw; background: #F5F6F3">
+<div class="app">
+<div class="side"><span class="lg"><svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 1 1-3.2-6.4"></path><path d="M21 4v5h-5"></path></svg></span><i class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"></rect><path d="M4 10h16M9 3v4M15 3v4"></path></svg></i><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13l2.5-8h11L20 13v6H4z"></path><path d="M4 13h5l1 2h4l1-2h5"></path></svg></i><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"></circle><path d="M3 20a6 6 0 0 1 12 0"></path><path d="M16 4.5a3.5 3.5 0 0 1 0 7M21 20a6 6 0 0 0-4-5.6"></path></svg></i><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg></i></div>
+<div class="main" style="gap: .6em">
+<div class="hd"><span>{{ t.mk.listT }}</span><span class="pill">{{ mkLeft }}</span></div>
+<sc-for list="{{ mkRows }}" as="r" hint-placeholder-count="3"><div class="{{ r.cls }}" onClick="{{ r.toggle }}"><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span class="avc" style="background: {{ r.av }}">{{ r.ini }}</span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: .15em"><span class="nm">{{ r.n }}</span><span class="ds">{{ r.day }} · {{ r.d }}</span></span><span class="chi {{ r.ch }}"><svg class="g-wa" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg><svg class="g-ig" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2"><rect x="4" y="4" width="16" height="16" rx="5"></rect><circle cx="12" cy="12" r="3.6"></circle></svg><svg class="g-em" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg></span><span class="mk-tag">{{ r.st }}</span></div></sc-for>
+</div>
+</div>
+</div>
+</div>
+<div class="base" style="left: 0; top: 45cqw; width: 67cqw; height: 2.6cqw"></div>
+<div class="dev" style="left: 66cqw; top: 14cqw; width: 33cqw; height: 43cqw; border-radius: 2.6cqw; padding: 1.6cqw">
+<div class="scr" style="border-radius: .8cqw; font-size: 1.4cqw; background: #F5F6F3">
+<div class="bar"><span class="lg"><svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 1 1-3.2-6.4"></path><path d="M21 4v5h-5"></path></svg></span>Ricontatta</div>
+<div class="mid" aria-live="polite">
+<span style="display: {{ mkLeftShow }}; flex-direction: column; align-items: center; gap: .7em"><span class="ring" style="background: conic-gradient(#0E6B5C {{ mkPct }}%, #DDE2DE 0)"><span><b>{{ mkLeft }}</b></span></span><span class="sub" style="font-size: 1.1em">{{ t.mk.left }}</span></span>
+<span style="display: {{ mkAllShow }}; flex-direction: column; align-items: center; gap: .5em"><span class="lg mk-pop" style="width: 3.6em; height: 3.6em; border-radius: 50%"><svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span class="big" style="font-size: 1.7em">{{ t.mk.allDone }}</span></span>
+</div>
+</div>
+</div>
+</div>
+<div class="mk-ctl"><button id="mk-next" type="button" class="mk-btn" onClick="{{ mkNext }}">{{ mkNextLbl }}</button><p class="mk-hint">{{ t.mk.listHint }}</p></div>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: center; flex-direction: row-reverse">
+<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; font-weight: 600">{{ t.feat.2.t }}</h3>
+<p style="margin: 0; font-size: 17px; line-height: 1.55; color: #C9D3CF">{{ t.feat.2.pre }}<strong style="color: #FFFFFF; font-weight: 600">{{ t.feat.2.k }}</strong>{{ t.feat.2.post }}</p>
+</div>
+<div role="group" aria-label="{{ t.mk.msgAlt }}" style="flex: 1 1 420px; min-width: 0">
+<div class="mock on-dark" style="aspect-ratio: 100 / 64">
+<div class="gshadow" style="left: 2cqw; top: 51cqw; width: 70cqw"></div>
+<div class="gshadow" style="left: 69cqw; top: 62cqw; width: 29cqw"></div>
+<div class="dev" style="left: 0; top: 0; width: 72cqw; height: 52cqw; border-radius: 2.6cqw; padding: 1.8cqw">
+<div class="scr" style="border-radius: .8cqw; font-size: 1.6cqw; background: #F5F6F3">
+<div class="app">
+<div class="side"><span class="lg"><svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 1 1-3.2-6.4"></path><path d="M21 4v5h-5"></path></svg></span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"></rect><path d="M4 10h16M9 3v4M15 3v4"></path></svg></i><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13l2.5-8h11L20 13v6H4z"></path><path d="M4 13h5l1 2h4l1-2h5"></path></svg></i><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"></circle><path d="M3 20a6 6 0 0 1 12 0"></path><path d="M16 4.5a3.5 3.5 0 0 1 0 7M21 20a6 6 0 0 0-4-5.6"></path></svg></i><i class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg></i></div>
+<div class="main" style="gap: .75em">
+<div style="display: flex; align-items: center; gap: .6em"><span class="avc" style="background: #B4286F">S</span><span class="nm" style="flex: 1">{{ t.mk.client }}</span><span class="chi wa"><svg class="g-wa" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg></span></div>
+<div style="display: flex; flex-wrap: wrap; gap: .4em"><sc-for list="{{ mkLangs }}" as="l" hint-placeholder-count="4"><span class="{{ l.scls }}" onClick="{{ l.pick }}">{{ l.c }}</span></sc-for></div>
+<div class="card mk-fade" style="display: flex; flex-direction: column; gap: .5em"><span class="ai"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 6.3 6.3 2.2-6.3 2.2L12 19l-2.2-6.3-6.3-2.2 6.3-2.2z"></path></svg>{{ t.mk.aiWrote }} · {{ mkMsgLang }}</span><span lang="{{ mkMsgCode }}" style="line-height: 1.4">{{ mkMsg }}</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: .5em; margin-top: auto"><span class="btn" style="background: #167A42">{{ t.mk.sendVia }} WhatsApp</span><span class="btn ghost">{{ t.mk.edit }}</span></div>
+</div>
+</div>
+</div>
+</div>
+<div class="dev" style="left: 70cqw; top: 11cqw; width: 26cqw; height: 52cqw; border-radius: 3.8cqw; padding: 1.2cqw">
+<span class="cam" style="top: 2cqw; width: 6cqw; height: 1.5cqw"></span>
+<div class="scr" style="border-radius: 2.6cqw; font-size: 1.35cqw; background: #ECE5DD">
+<div class="ph-hd" style="background: #167A42; padding-top: 2.8em"><svg viewBox="0 0 24 24" style="flex: none; width: 1.3em; height: 1.3em" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg><span class="avc" style="background: #B4286F; width: 2.2em; height: 2.2em">S</span><span style="display: flex; flex-direction: column; min-width: 0"><span class="nm" style="color: #FFFFFF">Sophie</span><span style="font-size: .8em; opacity: .9">{{ t.mk.online }}</span></span></div>
+<div class="chat"><div class="bub in mk-fade" lang="{{ mkMsgCode }}">{{ mkMsgIn }}</div><div class="bub out mk-fade" lang="{{ mkMsgCode }}">{{ mkMsg }}<span class="tick">{{ t.mk.ready }}</span></div></div>
+</div>
+</div>
+</div>
+<div class="mk-ctl"><p class="mk-hint">{{ t.mk.msgHint }}</p><sc-for list="{{ mkLangs }}" as="l" hint-placeholder-count="4"><button id="mk-lang-{{ $index }}" type="button" class="{{ l.cls }}" aria-pressed="{{ l.pressed }}" onClick="{{ l.pick }}">{{ l.l }}</button></sc-for></div>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: center; flex-direction: row">
+<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; font-weight: 600">{{ t.feat.3.t }}</h3>
+<p style="margin: 0; font-size: 17px; line-height: 1.55; color: #C9D3CF">{{ t.feat.3.pre }}<strong style="color: #FFFFFF; font-weight: 600">{{ t.feat.3.k }}</strong>{{ t.feat.3.post }}</p>
+</div>
+<div role="group" aria-label="{{ t.mk.sendAlt }}" style="flex: 1 1 420px; min-width: 0">
+<div class="mock on-dark" style="aspect-ratio: 100 / 59">
+<div class="gshadow" style="left: 3cqw; top: 46cqw; width: 70cqw"></div>
+<div class="gshadow" style="left: 70cqw; top: 56cqw; width: 30cqw"></div>
+<div class="dev" style="left: 3cqw; top: 0; width: 68cqw; height: 44cqw; border-radius: 1.8cqw 1.8cqw .4cqw .4cqw; padding: 1.6cqw 1.4cqw 1.8cqw">
+<span class="cam" style="top: .5cqw; width: .7cqw; height: .7cqw; background: #3A4743"></span>
+<div class="scr" style="border-radius: .5cqw; font-size: 1.6cqw; background: #F5F6F3">
+<div class="app">
+<div class="side"><span class="lg"><svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 1 1-3.2-6.4"></path><path d="M21 4v5h-5"></path></svg></span><i class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"></rect><path d="M4 10h16M9 3v4M15 3v4"></path></svg></i><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13l2.5-8h11L20 13v6H4z"></path><path d="M4 13h5l1 2h4l1-2h5"></path></svg></i><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"></circle><path d="M3 20a6 6 0 0 1 12 0"></path><path d="M16 4.5a3.5 3.5 0 0 1 0 7M21 20a6 6 0 0 0-4-5.6"></path></svg></i><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg></i></div>
+<div class="main">
+<div class="card" style="display: flex; align-items: center; gap: .6em"><span class="avc" style="background: #C4622D">R</span><span class="nm" style="flex: 1">{{ t.mk.trip }}</span><span class="mk-tag" style="background: {{ mkStBg }}; color: {{ mkStFg }}">{{ mkStatus }}</span></div>
+<div class="card" style="display: flex; flex-direction: column; gap: .5em"><span class="ai"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 6.3 6.3 2.2-6.3 2.2L12 19l-2.2-6.3-6.3-2.2 6.3-2.2z"></path></svg>{{ t.mk.aiWrote }}</span><span class="clamp" style="line-height: 1.4">{{ t.mk.sendOut }}</span></div>
+<span class="sbtn" style="background: {{ mkChCol }}" onClick="{{ mkSend }}">{{ mkScreenBtn }}</span>
+</div>
+</div>
+</div>
+</div>
+<div class="base" style="left: 0; top: 44cqw; width: 74cqw; height: 2.6cqw"></div>
+<div class="dev" style="left: 72cqw; top: 5cqw; width: 26cqw; height: 52cqw; border-radius: 3.8cqw; padding: 1.2cqw">
+<span class="cam" style="top: 2cqw; width: 6cqw; height: 1.5cqw"></span>
+<div class="scr" style="border-radius: 2.6cqw; font-size: 1.35cqw; background: {{ mkChBg }}">
+<div class="ph-hd" style="background: {{ mkChCol }}; padding-top: 2.8em"><svg viewBox="0 0 24 24" style="flex: none; width: 1.3em; height: 1.3em" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg><span class="avc" style="background: #C4622D; width: 2.2em; height: 2.2em">R</span><span style="display: flex; flex-direction: column; min-width: 0"><span class="nm" style="color: #FFFFFF">{{ t.mk.family }}</span><span style="font-size: .8em; opacity: .9">{{ mkChName }}</span></span></div>
+<div class="chat">
+<div class="bub in">{{ t.mk.sendIn }}</div>
+<div class="bub out" style="display: {{ mkOutShow }}">{{ t.mk.sendOut }}<span class="tick">{{ t.mk.now }} <b>✓✓</b></span></div>
+</div>
+<div class="inp"><span>{{ mkDraft }}</span><span class="go" style="background: {{ mkChCol }}" onClick="{{ mkSend }}"><svg viewBox="0 0 24 24" width="60%" height="60%" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"></path><path d="M22 2 15 22l-4-9-9-4 20-7z"></path></svg></span></div>
+</div>
+</div>
+</div>
+<div class="mk-ctl"><p class="mk-hint">{{ t.mk.chHint }}</p><sc-for list="{{ mkChans }}" as="ch" hint-placeholder-count="3"><button id="mk-ch-{{ $index }}" type="button" class="{{ ch.cls }}" aria-pressed="{{ ch.pressed }}" onClick="{{ ch.pick }}">{{ ch.l }}</button></sc-for><button id="mk-send" type="button" class="mk-btn" onClick="{{ mkSend }}">{{ mkSendLbl }}</button></div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0; font-size: 15px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #F2C49B">{{ t.fSoon }}</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px">
 <sc-for list="{{ t.soon }}" as="s" hint-placeholder-count="10"><span style="padding: 10px 16px; border-radius: 999px; border: 1px solid #3A4E47; font-size: 16px; color: #E3EAE7">{{ s }}</span></sc-for>
 </div>
 </div>
+</div>
 </section>
 
-<section id="ricontatta" style="max-width: 1120px; margin: 0 auto; padding: 88px 24px 0; display: flex; flex-direction: column; gap: 40px">
+<section id="inbreve" style="max-width: 1120px; margin: 0 auto; padding: 88px 24px 0; display: flex; flex-direction: column; gap: 40px">
 <div style="display: flex; flex-direction: column; gap: 16px; max-width: 760px">
-<p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #0E6B5C">{{ t.rEyebrow }}</p>
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 44px; line-height: 1.1">{{ t.h1 }}</h2>
-<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #3E4C47">{{ t.rSub }}</p>
+<p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #0E6B5C">{{ t.ibEyebrow }}</p>
+<h2 class="h2" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; line-height: 1.1">{{ t.ibTitle }}</h2>
 </div>
-<div style="display: flex; flex-wrap: wrap; gap: 24px">
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 24px">
 <sc-for list="{{ t.steps }}" as="st" hint-placeholder-count="3">
-<div style="flex: 1 1 280px; min-width: 0; padding: 28px; border-radius: 16px; background: #FFFFFF; border: 1px solid #DDE2DE; display: flex; flex-direction: column; gap: 12px">
+<li style="flex: 1 1 260px; min-width: 0; padding: 28px; border-radius: 16px; background: #FFFFFF; border: 1px solid #DDE2DE; display: flex; flex-direction: column; gap: 12px">
 <span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 40px; font-weight: 700; color: {{accent}}">{{ st.n }}</span>
-<p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 600">{{ st.t }}</p>
+<h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 600">{{ st.t }}</h3>
 <p style="margin: 0; font-size: 16px; line-height: 1.55; color: #3E4C47">{{ st.d }}</p>
-</div>
+</li>
 </sc-for>
+</ol>
+</section>
+
+<section style="max-width: 1120px; margin: 0 auto; padding: 88px 24px 0; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+<div style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #0E6B5C">{{ t.kEyebrow }}</p>
+<h2 class="h2" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; line-height: 1.1">{{ t.kTitle }}</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #3E4C47">{{ t.kSub }}</p>
+</div>
+<div style="flex: 1 1 440px; min-width: 0; padding: 32px; border-radius: 20px; background: #FFFFFF; border: 1px solid #DDE2DE; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="recuperi" style="font-size: 15px; font-weight: 600">{{ t.kL1 }}</label><input id="recuperi" type="number" min="0" step="1" value="{{ recovered }}" onChange="{{ setRecovered }}" style="min-height: 48px; padding: 0 14px; border-radius: 10px; border: 1px solid #A9B5B0; font-size: 16px"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="commissione" style="font-size: 15px; font-weight: 600">{{ t.kL2 }}</label><input id="commissione" type="number" min="0" step="10" placeholder="{{ t.kPh }}" value="{{ commission }}" onChange="{{ setCommission }}" style="min-height: 48px; padding: 0 14px; border-radius: 10px; border: 1px solid #A9B5B0; font-size: 16px"></div>
+<div role="status" style="padding: 20px; border-radius: 14px; background: #F2F8F6; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 15px; color: #3E4C47">{{ calcLabel }}</span>
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 36px; font-weight: 700; color: #0B4F44">{{ calcValue }}</span>
+<span style="font-size: 15px; color: #3E4C47">{{ calcNote }}</span>
+</div>
 </div>
 </section>
 
@@ -112,7 +549,7 @@ input:focus,select:focus,button:focus-visible{outline:3px solid #9FD6CA;outline-
 <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-end; justify-content: space-between">
 <div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
 <p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #0E6B5C">{{ t.navPrezzi }}</p>
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 44px; line-height: 1.1">{{ t.pTitle }}</h2>
+<h2 class="h2" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; line-height: 1.1">{{ t.pTitle }}</h2>
 </div>
 <div role="group" aria-label="{{ t.billing }}" style="display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: #E7ECE8">
 <button type="button" aria-pressed="{{ isMonthly }}" onClick="{{ pickMonthly }}" style="min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; font-size: 15px; font-weight: 600; cursor: pointer; background: {{ monthlyBg }}; color: {{ monthlyFg }}">{{ t.monthly }}</button>
@@ -162,54 +599,11 @@ input:focus,select:focus,button:focus-visible{outline:3px solid #9FD6CA;outline-
 </div>
 </section>
 
-<section id="confronto" style="background: #FFFFFF; border-top: 1px solid #E4E8E5; border-bottom: 1px solid #E4E8E5">
-<div style="max-width: 1120px; margin: 0 auto; padding: 88px 24px; display: flex; flex-direction: column; gap: 32px">
-<div style="display: flex; flex-direction: column; gap: 16px; max-width: 760px">
-<p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #0E6B5C">{{ t.navConf }}</p>
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 44px; line-height: 1.1">{{ t.cTitle }}</h2>
-<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #3E4C47">{{ t.cSub }}</p>
-</div>
-<div style="overflow-x: auto">
-<table class="cmp" style="width: 100%; min-width: 640px">
-<thead>
-<tr><th scope="col" style="width: 34%; background: #F5F6F3; font-size: 15px; color: #3E4C47">{{ t.th0 }}</th><th scope="col" style="width: 33%; background: #DCEDE8; font-size: 17px; color: #0B4F44">Ricontatta</th><th scope="col" style="width: 33%; background: #F5F6F3; font-size: 17px">{{ t.th2 }}</th></tr>
-</thead>
-<tbody>
-<tr><th scope="row" style="font-weight: 600">{{ t.c.r1.k }}</th><td style="background: #F2F8F6; font-weight: 600">{{ t.c.r1.u }}</td><td>{{ t.c.r1.o }}</td></tr>
-<tr><th scope="row" style="font-weight: 600">{{ t.c.r2.k }}</th><td style="background: #F2F8F6; font-weight: 600">{{ t.c.r2.u }}</td><td>{{ t.c.r2.o }}</td></tr>
-<tr><th scope="row" style="font-weight: 600">{{ t.c.r3.k }}</th><td style="background: #F2F8F6; font-weight: 600">{{ t.c.r3.u }}</td><td>{{ t.c.r3.o }}</td></tr>
-<tr><th scope="row" style="font-weight: 600">{{ t.c.r6.k }}</th><td style="background: #F2F8F6; font-weight: 600">{{ t.c.r6.u }}</td><td>{{ t.c.r6.o }}</td></tr>
-<tr><th scope="row" style="font-weight: 600">{{ t.c.r7.k }}</th><td style="background: #F2F8F6; font-weight: 600">{{ t.c.r7.u }}</td><td>{{ t.c.r7.o }}</td></tr>
-<tr><th scope="row" style="font-weight: 600">{{ t.c.r8.k }}</th><td style="background: #F2F8F6; font-weight: 600">{{ t.c.r8.u }}</td><td>{{ t.c.r8.o }}</td></tr>
-</tbody>
-</table>
-</div>
-<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #55635E">{{ t.cNote }}</p>
-</div>
-</section>
-
-<section style="max-width: 1120px; margin: 0 auto; padding: 88px 24px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
-<div style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
-<p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #0E6B5C">{{ t.kEyebrow }}</p>
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 44px; line-height: 1.1">{{ t.kTitle }}</h2>
-<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #3E4C47">{{ t.kSub }}</p>
-</div>
-<div style="flex: 1 1 440px; min-width: 0; padding: 32px; border-radius: 20px; background: #FFFFFF; border: 1px solid #DDE2DE; display: flex; flex-direction: column; gap: 18px">
-<div style="display: flex; flex-direction: column; gap: 6px"><label for="recuperi" style="font-size: 15px; font-weight: 600">{{ t.kL1 }}</label><input id="recuperi" type="number" min="0" step="1" value="{{ recovered }}" onChange="{{ setRecovered }}" style="min-height: 48px; padding: 0 14px; border-radius: 10px; border: 1px solid #A9B5B0; font-size: 16px"></div>
-<div style="display: flex; flex-direction: column; gap: 6px"><label for="commissione" style="font-size: 15px; font-weight: 600">{{ t.kL2 }}</label><input id="commissione" type="number" min="0" step="10" placeholder="{{ t.kPh }}" value="{{ commission }}" onChange="{{ setCommission }}" style="min-height: 48px; padding: 0 14px; border-radius: 10px; border: 1px solid #A9B5B0; font-size: 16px"></div>
-<div role="status" style="padding: 20px; border-radius: 14px; background: #F2F8F6; display: flex; flex-direction: column; gap: 6px">
-<span style="font-size: 15px; color: #3E4C47">{{ calcLabel }}</span>
-<span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 36px; font-weight: 700; color: #0B4F44">{{ calcValue }}</span>
-<span style="font-size: 15px; color: #3E4C47">{{ calcNote }}</span>
-</div>
-</div>
-</section>
-
 <section id="iscriviti" style="background: #E7ECE8">
 <div style="max-width: 1120px; margin: 0 auto; padding: 88px 24px; display: flex; flex-wrap: wrap; gap: 48px">
 <div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
 <p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #0E6B5C">{{ t.wEyebrow }}</p>
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 44px; line-height: 1.1">{{ t.wTitle }}</h2>
+<h2 class="h2" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; line-height: 1.1">{{ t.wTitle }}</h2>
 <p style="margin: 0; font-size: 18px; line-height: 1.55; color: #3E4C47">{{ t.wSub }}</p>
 </div>
 <div style="flex: 1 1 440px; min-width: 0; padding: 32px; border-radius: 20px; background: #FFFFFF; border: 1px solid #DDE2DE">
@@ -235,17 +629,97 @@ input:focus,select:focus,button:focus-visible{outline:3px solid #9FD6CA;outline-
 </div>
 </section>
 
-<section id="faq" style="max-width: 1120px; margin: 0 auto; padding: 88px 24px; display: flex; flex-direction: column; gap: 24px">
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 32px">{{ t.faqTitle }}</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px 32px">
-<sc-for list="{{ t.faq }}" as="q" hint-placeholder-count="6"><div style="display: flex; flex-direction: column; gap: 8px"><p style="margin: 0; font-weight: 600; font-size: 17px">{{ q.q }}</p><p style="margin: 0; font-size: 16px; line-height: 1.55; color: #3E4C47">{{ q.a }}</p></div></sc-for>
+<!-- RECENSIONI: nascoste finché non ci sono recensioni vere.
+     Per mostrarle: togli la parola hidden dal tag <section> qui sotto
+     e sostituisci i testi tra parentesi quadre con nome, ruolo, foto e testo reali. -->
+<section id="recensioni" hidden>
+<div style="max-width: 1120px; margin: 0 auto; padding: 88px 24px 0; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 16px; max-width: 760px">
+<h2 class="h2" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; line-height: 1.1">{{ t.revTitle }}</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #3E4C47">{{ t.revSub }}</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px">
+<sc-for list="{{ reviewSlots }}" as="r" hint-placeholder-count="3">
+<figure style="margin: 0; padding: 28px; border-radius: 16px; background: #FFFFFF; border: 1px solid #DDE2DE; display: flex; flex-direction: column; gap: 16px">
+<div aria-label="[STELLE DA INSERIRE]" style="display: flex; gap: 4px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A9B5B0" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"></path></svg><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A9B5B0" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"></path></svg><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A9B5B0" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"></path></svg><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A9B5B0" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"></path></svg><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A9B5B0" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"></path></svg></div>
+<blockquote style="margin: 0; font-size: 17px; line-height: 1.55">[RECENSIONE DA INSERIRE]</blockquote>
+<figcaption style="display: flex; align-items: center; gap: 12px">
+<span style="flex: none; width: 48px; height: 48px; border-radius: 50%; background: #DDE2DE; border: 1px dashed #A9B5B0; display: flex; align-items: center; justify-content: center; font-size: 11px; color: #55635E">Foto</span>
+<span style="display: flex; flex-direction: column"><span style="font-weight: 600">[NOME DA INSERIRE]</span><span style="font-size: 14px; color: #55635E">[RUOLO E AGENZIA DA INSERIRE]</span></span>
+</figcaption>
+</figure>
+</sc-for>
+</div>
 </div>
 </section>
 
-<footer style="border-top: 1px solid #DDE2DE">
-<div style="max-width: 1120px; margin: 0 auto; padding: 28px 24px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; font-size: 14px; color: #55635E">
-<span>© 2026 Ricontatta</span>
+<section id="confronto" style="background: #FFFFFF; border-top: 1px solid #E4E8E5; border-bottom: 1px solid #E4E8E5">
+<div style="max-width: 1120px; margin: 0 auto; padding: 88px 24px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 16px; max-width: 760px">
+<p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #0E6B5C">{{ t.navConf }}</p>
+<h2 class="h2" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; line-height: 1.1">{{ t.cTitle }}</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #3E4C47">{{ t.cSub }}</p>
+</div>
+<div style="overflow-x: auto">
+<table class="cmp" style="width: 100%; min-width: 640px">
+<thead>
+<tr><th scope="col" style="width: 34%; background: #F5F6F3; font-size: 15px; color: #3E4C47">{{ t.th0 }}</th><th scope="col" style="width: 33%; background: #DCEDE8; font-size: 17px; color: #0B4F44">Ricontatta</th><th scope="col" style="width: 33%; background: #F5F6F3; font-size: 17px">{{ t.th2 }}</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row" style="font-weight: 600">{{ t.c.r1.k }}</th><td style="background: #F2F8F6; font-weight: 600">{{ t.c.r1.u }}</td><td>{{ t.c.r1.o }}</td></tr>
+<tr><th scope="row" style="font-weight: 600">{{ t.c.r2.k }}</th><td style="background: #F2F8F6; font-weight: 600">{{ t.c.r2.u }}</td><td>{{ t.c.r2.o }}</td></tr>
+<tr><th scope="row" style="font-weight: 600">{{ t.c.r3.k }}</th><td style="background: #F2F8F6; font-weight: 600">{{ t.c.r3.u }}</td><td>{{ t.c.r3.o }}</td></tr>
+<tr><th scope="row" style="font-weight: 600">{{ t.c.r6.k }}</th><td style="background: #F2F8F6; font-weight: 600">{{ t.c.r6.u }}</td><td>{{ t.c.r6.o }}</td></tr>
+<tr><th scope="row" style="font-weight: 600">{{ t.c.r7.k }}</th><td style="background: #F2F8F6; font-weight: 600">{{ t.c.r7.u }}</td><td>{{ t.c.r7.o }}</td></tr>
+<tr><th scope="row" style="font-weight: 600">{{ t.c.r8.k }}</th><td style="background: #F2F8F6; font-weight: 600">{{ t.c.r8.u }}</td><td>{{ t.c.r8.o }}</td></tr>
+</tbody>
+</table>
+</div>
+<p style="margin: 0; font-size: 18px; font-weight: 600; line-height: 1.5; color: #0B4F44">{{ t.cSum }}</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #55635E">{{ t.cNote }}</p>
+</div>
+</section>
+
+<section id="faq" style="max-width: 1120px; margin: 0 auto; padding: 88px 24px; display: flex; flex-direction: column; gap: 24px">
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 32px">{{ t.faqTitle }}</h2>
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 820px">
+<sc-for list="{{ faqItems }}" as="q" hint-placeholder-count="6">
+<div style="border: 1px solid #DDE2DE; border-radius: 14px; background: #FFFFFF">
+<h3 style="margin: 0"><button id="faq-b{{ $index }}" type="button" aria-expanded="{{ q.exp }}" aria-controls="faq-a{{ $index }}" onClick="{{ q.toggle }}" style="width: 100%; min-height: 56px; padding: 16px 20px; display: flex; justify-content: space-between; gap: 16px; align-items: center; border: 0; border-radius: 14px; background: transparent; text-align: left; font-size: 17px; font-weight: 600; color: #13211C; cursor: pointer"><span>{{ q.q }}</span><svg aria-hidden="true" style="flex: none; transform: rotate({{ q.rot }})" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0E6B5C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></button></h3>
+<div id="faq-a{{ $index }}" role="region" aria-labelledby="faq-b{{ $index }}" style="display: {{ q.disp }}; padding: 0 20px 18px; font-size: 16px; line-height: 1.55; color: #3E4C47">{{ q.a }}</div>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section id="chiusura" style="max-width: 1120px; margin: 0 auto; padding: 0 24px 88px">
+<div style="padding: 56px 40px; border-radius: 24px; background: #13211C; color: #F5F6F3; display: flex; flex-direction: column; gap: 16px; align-items: flex-start">
+<h2 class="h2" style="margin: 0; max-width: 820px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; line-height: 1.1">{{ t.zTitle }}</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #C9D3CF">{{ t.zSub }}</p>
+<a href="#iscriviti" style="margin-top: 8px; display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; border-radius: 999px; background: {{accent}}; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 17px">{{ t.navCta }}</a>
+</div>
+</section>
+
+<footer style="border-top: 1px solid #DDE2DE; background: #FFFFFF">
+<div style="max-width: 1120px; margin: 0 auto; padding: 40px 24px; display: flex; flex-wrap: wrap; gap: 24px 48px; justify-content: space-between; font-size: 14px; line-height: 1.5; color: #55635E">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span style="display: flex; align-items: center; gap: 8px; color: #13211C">
+<span style="flex: none; width: 28px; height: 28px; border-radius: 8px; background: {{accent}}; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 1 1-3.2-6.4"></path><path d="M21 4v5h-5"></path></svg></span>
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 18px">Ricontatta</span>
+</span>
+<span>{{ legalCompany }} · {{ t.vatLabel }} {{ legalVat }}</span>
+<sc-if value="{{ hasEmail }}" hint-placeholder-val="{{ false }}"><a href="{{ mailto }}">{{ legalEmail }}</a></sc-if>
+<sc-if value="{{ noEmail }}" hint-placeholder-val="{{ true }}"><span>{{ t.wEmail }}: [DA COMPLETARE]</span></sc-if>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 20px">
 <a href="privacy.html?lang={{ lang }}">{{ t.privacyCap }}</a>
+<sc-if value="{{ hasTerms }}" hint-placeholder-val="{{ false }}"><a href="{{ termsUrl }}">{{ t.terms }}</a></sc-if>
+<sc-if value="{{ noTerms }}" hint-placeholder-val="{{ true }}"><span>{{ t.terms }} [DA COMPLETARE]</span></sc-if>
+<a href="privacy.html?lang={{ lang }}">{{ t.cookie }}</a>
+</div>
+<span>© 2026 Ricontatta</span>
+</div>
 </div>
 </footer>
 
@@ -262,6 +736,31 @@ const SUPABASE_KEY = 'sb_publishable_GIggYMLBJH2eLyejGjL7XQ_EMemVBXd';
 // Versione dell'informativa privacy accettata con l'iscrizione: va cambiata
 // insieme a PRIVACY_VERSION in privacy.html ogni volta che si modifica l'informativa.
 const PRIVACY_VERSION = '2026-12-16';
+
+// ---- Dati legali del fondo pagina ----
+// Compilali quando li hai. Finché un campo è vuoto, la pagina mostra [DA COMPLETARE]
+// e non crea nessun collegamento.
+const LEGAL = {
+  company: '',   // nome o ragione sociale
+  vat: '',       // partita IVA
+  email: '',     // email di contatto
+  termsUrl: ''   // indirizzo della pagina Termini e condizioni
+};
+
+// Mockup "Il messaggio già pronto": lo stesso messaggio nella lingua del cliente.
+// Restano uguali in ogni lingua della pagina: sono esempi di messaggi al cliente.
+const MK_MSGS = [
+  { c: 'it', l: 'Italiano', i: "Grazie del preventivo, ci penso!", m: "Ciao Sophie! Hai avuto modo di guardare il preventivo per il Giappone? Se vuoi, tengo le camere ancora qualche giorno." },
+  { c: 'en', l: 'English', i: "Thanks for the quote, I'll think about it!", m: "Hi Sophie! Did you get a chance to look at the Japan quote? If you like, I can hold the rooms for a few more days." },
+  { c: 'de', l: 'Deutsch', i: "Danke für das Angebot, ich überlege es mir!", m: "Hallo Sophie! Konnten Sie sich das Angebot für Japan schon ansehen? Wenn Sie möchten, halte ich die Zimmer noch ein paar Tage frei." },
+  { c: 'es', l: 'Español', i: "¡Gracias por el presupuesto, lo pienso!", m: "¡Hola Sophie! ¿Has podido mirar el presupuesto para Japón? Si quieres, te guardo las habitaciones unos días más." }
+];
+// Mockup "Invio con un tap": i canali con il loro colore
+const MK_CHANNELS = [
+  { l: 'WhatsApp', col: '#167A42', bg: '#ECE5DD' },
+  { l: 'Instagram', col: '#B4286F', bg: '#FFFFFF' },
+  { l: 'Email', col: '#2F4E8C', bg: '#F5F6F3' }
+];
 
 async function saveToWaitlist(row) {
   if (!SUPABASE_URL || !SUPABASE_KEY) throw new Error('Lista d\'attesa non configurata: compila SUPABASE_URL e SUPABASE_KEY in index.html.');
@@ -281,36 +780,68 @@ class DCLogic {
 
 class Component extends DCLogic {
   dict() {
-    const C1 = '#0E6B5C', C2 = '#8A4B14', C3 = '#2F4E8C';
     return {
       it: {
-        langLabel: "Lingua", navFun: "Funzioni", navPrezzi: "Prezzi", navConf: "Confronto", navCta: "Entra nella lista d'attesa",
+        langLabel: "Lingua", navFun: "Funzioni", navPrezzi: "Prezzi", navConf: "Confronto", navCta: "Entra nella lista d'attesa", menuLbl: "Menu",
         tagline: "Ti dice chi ricontattare oggi e ti prepara il messaggio su WhatsApp, Instagram ed email.",
         h1: "Nessun preventivo resta senza risposta.",
-        chips: ["30 giorni gratis, senza carta", "Fino a 5 utenti a 85 € al mese", "WhatsApp e Instagram inclusi"],
+        b1: "Ogni mattina sai chi ricontattare.",
+        b2: "Il messaggio è già scritto, nella lingua del cliente.",
+        b3: "Lo invii da WhatsApp, Instagram o email, dal tuo numero.",
         ctaFounder: "Blocca l'offerta fondatori", ctaPrices: "Vedi i prezzi",
-        cardTitle: "Oggi in agenzia", example: "Esempio",
-        rows: [
-          { n: "Famiglia R. · Giappone, aprile", s: "Da ricontattare", c: C1, d: "Preventivo inviato 3 giorni fa · arrivato da WhatsApp" },
-          { n: "Giulia M. · Viaggio di nozze", s: "Nuova richiesta", c: C2, d: "Arrivata da Instagram ieri sera" },
-          { n: "Marco T. · Crociera, agosto", s: "Confermato", c: C3, d: "" }
+        heroNote: "Iscrizione gratuita. Niente spam, ti cancelli quando vuoi.",
+        mk: {
+          alt1: "Ricontatta su computer e tablet", alt2: "Ricontatta su portatile e telefono", alt3: "Ricontatta su portatile, tablet e telefono",
+          sol: "La soluzione", funT: "Funzioni", funS: "Tutto incluso in un unico piano",
+          listAlt: "Prova la lista di oggi", listT: "Da ricontattare oggi",
+          rows: [
+            { n: "Famiglia Rossi", d: "Giappone, aprile · WhatsApp" },
+            { n: "Giulia M.", d: "Viaggio di nozze · Instagram" },
+            { n: "Marco T.", d: "Crociera, agosto · Email" }
+          ],
+          todo: "Da fare", done: "Fatto", left: "da ricontattare oggi", allDone: "Tutto fatto per oggi!",
+          next: "Segna il prossimo come fatto", reset: "Ricomincia", listHint: "Tocca un cliente sullo schermo o usa il pulsante.",
+          msgAlt: "Prova il messaggio nella lingua del cliente", msgT: "Messaggio pronto", client: "Sophie · Giappone, aprile", ready: "Pronto da inviare", msgHint: "Scegli la lingua del cliente:",
+          sendAlt: "Prova l'invio con un tap", trip: "Famiglia Rossi · Giappone", family: "Famiglia Rossi",
+          sendIn: "Grazie per il preventivo! Ci pensiamo e ti facciamo sapere.",
+          sendOut: "Ciao! Avete avuto modo di guardare il preventivo per il Giappone? Se volete, tengo le camere ancora qualche giorno.",
+          sendTodo: "Da ricontattare", sent: "Inviato su", sendVia: "Invia su", send: "Invia con un tap", again: "Rifai la prova", now: "ora", chHint: "Scegli il canale e invia:",
+          hi: "Buongiorno, Laura", date: "mercoledì 20 gennaio", k1: "Da ricontattare", k2: "Nuove richieste", k3: "Recuperate nel mese", day: "Giorno",
+          trip2: "Giappone, aprile · 2 adulti", edit: "Modifica", aiWrote: "Scritto dall'AI", aiFilled: "Compilata dall'AI", newFrom: "Nuova richiesta da", online: "online",
+          reply: "Perfetto, confermiamo il viaggio!", won: "Prenotazione recuperata", honey: "Viaggio di nozze alle Maldive", newReq: "Nuova richiesta",
+          fName: "Cliente", fDest: "Destinazione", fWhen: "Periodo", fPax: "Persone", fBud: "Budget", fCh: "Canale",
+          vDest: "Giappone", vWhen: "Aprile 2027", vPax: "2 adulti", vBud: "6.000 €", addList: "Aggiungi alla lista",
+          inbox: "Posta in arrivo", mailSubj: "Crociera nel Mediterraneo ad agosto", mailBody: "Buongiorno, vorrei un preventivo per una crociera nel Mediterraneo ad agosto, 2 adulti e 2 bambini. Grazie!", paste: "Incolla in Ricontatta",
+          waReq: "Ciao! Vorremmo andare in Giappone ad aprile, 2 adulti. Budget circa 6.000 €."
+        },
+        probEyebrow: "Il problema",
+        probTitle: "Le richieste arrivano. Le prenotazioni vanno altrove.",
+        probs: [
+          { t: "Richieste sparse in tre app", d: "Una arriva su WhatsApp, una su Instagram, una per email. Per ritrovarle devi aprirle tutte." },
+          { t: "Risposte che partono tardi", d: "Mentre sei al telefono con un cliente, le altre richieste aspettano. Quando rispondi, magari hanno già chiesto a un'altra agenzia." },
+          { t: "Il ricontatto salta", d: "Mandi il preventivo e il cliente non risponde. Passano i giorni, nessuno lo richiama e la prenotazione va altrove." }
         ],
-        msgLabel: "Messaggio pronto",
-        msg: "Ciao! Ti ho mandato il preventivo per il Giappone qualche giorno fa: hai avuto modo di guardarlo? Se vuoi, posso tenere le camere ancora per qualche giorno.",
+        solEyebrow: "La soluzione",
+        solTitle: "Ogni mattina sai chi ricontattare. E cosa scrivergli.",
+        sols: [
+          { t: "Tutte le richieste in un posto", d: "Incolli la chat o l'email: l'AI compila nome, destinazione, date, budget e canale." },
+          { t: "Vedi subito chi aspetta", d: "Apri la lista di oggi: trovi le nuove richieste e chi aspetta una risposta." },
+          { t: "Nessun preventivo dimenticato", d: "Ogni preventivo ha la sua data di ricontatto. Il messaggio è già pronto: lo rileggi e lo invii." }
+        ],
         fSub: "Tutto incluso in ogni piano, senza moduli da comprare a parte.",
-        fLaunch: "Disponibili al lancio",
-        launch: [
-          { t: "Richieste da ogni canale", d: "Le richieste che incolli da chat ed email. Tutte in un posto." },
-          { t: "Ricontatti con l'AI", d: "La lista di chi ricontattare oggi e il messaggio pronto nella lingua del cliente, da inviare con un tap." }
+        feat: [
+          { t: "Richieste da chat ed email", pre: "Incolli la conversazione e ", k: "l'AI compila la richiesta", post: ": nome, destinazione, date, budget e canale." },
+          { t: "La lista di oggi", pre: "Ogni preventivo ha la sua ", k: "data di ricontatto", post: ", per esempio dopo 1, 3 e 7 giorni." },
+          { t: "Il messaggio già pronto", pre: "L'AI scrive il messaggio ", k: "nella lingua del cliente", post: ". Tu lo rileggi e decidi." },
+          { t: "Invio con un tap", pre: "Lo invii da WhatsApp, Instagram o email, ", k: "dal tuo numero di sempre", post: "." }
         ],
-        fSoon: "In arrivo dopo il lancio, senza costi in più",
+        fSoon: "Aggiornamenti futuri senza costi aggiuntivi",
         soon: ["Schede clienti e viaggi", "Preventivi e itinerari con il tuo marchio", "Importazione automatica delle conferme", "Attività e scadenze del team", "Pagamenti online e autorizzazioni carta", "Fatture e commissioni", "App con l'itinerario per i tuoi clienti", "Mini-sito dell'agenzia", "Viaggi di gruppo", "Report su vendite e guadagni"],
-        rEyebrow: "La funzione Ricontatta",
-        rSub: "Le richieste arrivano da tre app diverse, le risposte partono tardi e dopo il preventivo il ricontatto salta. Così le prenotazioni vanno altrove. Ricontatta ti dice chi ricontattare oggi e cosa scrivergli.",
+        ibEyebrow: "In breve", ibTitle: "Si parte subito, in tre passaggi.",
         steps: [
-          { n: "1", t: "Aggiungi la richiesta in un attimo", d: "Incolli la chat o l'email: l'AI compila nome, destinazione, date, budget e canale." },
-          { n: "2", t: "Apri la lista “Da ricontattare oggi”", d: "Ogni preventivo ha la sua data di ricontatto, per esempio dopo 1, 3 e 7 giorni. Nessuno resta indietro." },
-          { n: "3", t: "Controlla il messaggio e invialo", d: "L'AI lo scrive nella lingua del cliente. Lo rileggi e lo invii con un tap da WhatsApp, Instagram o email, dal tuo numero di sempre." }
+          { n: "1", t: "Incolli la richiesta", d: "L'AI compila i dati del cliente." },
+          { n: "2", t: "Apri la lista", d: "Vedi chi ricontattare oggi." },
+          { n: "3", t: "Invii il messaggio", d: "Lo rileggi e lo mandi con un tap." }
         ],
         pTitle: "Tutte le funzioni in ogni piano. Cambia solo quante persone siete.",
         billing: "Periodo di fatturazione", monthly: "Mensile", annual: "Annuale · 2 mesi gratis",
@@ -327,9 +858,10 @@ class Component extends DCLogic {
         foEyebrow: "Offerta fondatori · primi 100 iscritti",
         foTitle: "Prezzo bloccato per sempre, 2 mesi gratis in più e il trasferimento dei dati lo facciamo noi.",
         foSub: "Vale per entrambi i piani. Iscriviti alla lista d'attesa: al lancio ti scriviamo per primo.", foCta: "Prenota il mio posto",
+        revTitle: "Cosa dicono le agenzie", revSub: "Le parole di chi usa Ricontatta.",
         cTitle: "I canali che usi davvero, fino al 60% in meno.",
         cSub: "Il confronto è per un'agenzia di 5 persone.",
-        th0: "Agenzia di 5 persone", th2: "Suite per agenti di viaggio",
+        th0: "Agenzia di 5 persone", th2: "Altre suite di settore",
         c: {
           r1: { k: "Pagamento mensile", u: "85 € al mese", o: "189–245 $ al mese" },
           r2: { k: "Pagamento annuale", u: "850 € all'anno, circa 70,83 € al mese", o: "119–175 $ al mese" },
@@ -338,6 +870,7 @@ class Component extends DCLogic {
           r7: { k: "Uso dell'AI", u: "Incluso, senza pacchetti a parte", o: "In alcune, con limiti mensili o solo nei piani superiori" },
           r8: { k: "Lingua e assistenza", u: "Italiano, inglese, spagnolo e tedesco", o: "Solo inglese" }
         },
+        cSum: "In breve: Ricontatta costa meno e lavora su WhatsApp e Instagram, dove arrivano le tue richieste.",
         cNote: "Prezzi pubblici per 5 utenti, rilevati a dicembre 2026 sui siti dei principali software per agenti di viaggio. Ricontatta IVA esclusa. I prezzi possono cambiare.",
         kEyebrow: "Fai i tuoi conti", kTitle: "Quanto vale un preventivo recuperato?", kSub: "Inserisci i tuoi numeri: vedi subito se il piano si ripaga.",
         kL1: "Prenotazioni recuperate al mese", kL2: "Il tuo guadagno medio per prenotazione (€)", kPh: "Per esempio la tua commissione media",
@@ -357,36 +890,71 @@ class Component extends DCLogic {
           { q: "L'AI ha dei limiti d'uso?", a: "È compresa nel prezzo: non ci sono pacchetti da acquistare a parte." },
           { q: "Quando sarà disponibile?", a: "Apriamo gli accessi il 20 gennaio 2027, prima a chi è in lista d'attesa." }
         ],
-        privacyCap: "Informativa privacy"
+        zTitle: "Domani mattina apri la lista e sai già chi ricontattare.",
+        zSub: "Apriamo gli accessi il 20 gennaio 2027. Chi è in lista d'attesa entra per primo.",
+        privacyCap: "Informativa privacy", vatLabel: "P.IVA", terms: "Termini e condizioni", cookie: "Cookie"
       },
       en: {
-        langLabel: "Language", navFun: "Features", navPrezzi: "Pricing", navConf: "Comparison", navCta: "Join the waitlist",
+        langLabel: "Language", navFun: "Features", navPrezzi: "Pricing", navConf: "Comparison", navCta: "Join the waitlist", menuLbl: "Menu",
         tagline: "Tells you who to follow up with today and drafts the message for WhatsApp, Instagram and email.",
         h1: "No quote goes unanswered.",
-        chips: ["30 days free, no card needed", "Up to 5 users for €85 a month", "WhatsApp and Instagram included"],
+        b1: "Every morning you know who to follow up with.",
+        b2: "The message is already written, in your client's language.",
+        b3: "Send it from WhatsApp, Instagram or email, from your own number.",
         ctaFounder: "Lock in the founder offer", ctaPrices: "See pricing",
-        cardTitle: "Today at the agency", example: "Example",
-        rows: [
-          { n: "The R. family · Japan, April", s: "Follow up", c: C1, d: "Quote sent 3 days ago · came in via WhatsApp" },
-          { n: "Giulia M. · Honeymoon", s: "New inquiry", c: C2, d: "Came in via Instagram last night" },
-          { n: "Marco T. · Cruise, August", s: "Confirmed", c: C3, d: "" }
+        heroNote: "Free to join. No spam, unsubscribe any time.",
+        mk: {
+          alt1: "Ricontatta on a computer and tablet", alt2: "Ricontatta on a laptop and phone", alt3: "Ricontatta on a laptop, tablet and phone",
+          sol: "The solution", funT: "Features", funS: "Everything included in a single plan",
+          listAlt: "Try today's list", listT: "Follow up today",
+          rows: [
+            { n: "The Rossi family", d: "Japan, April · WhatsApp" },
+            { n: "Giulia M.", d: "Honeymoon · Instagram" },
+            { n: "Marco T.", d: "Cruise, August · Email" }
+          ],
+          todo: "To do", done: "Done", left: "to follow up today", allDone: "All done for today!",
+          next: "Mark the next one as done", reset: "Start again", listHint: "Tap a client on the screen or use the button.",
+          msgAlt: "Try the message in your client's language", msgT: "Ready message", client: "Sophie · Japan, April", ready: "Ready to send", msgHint: "Choose your client's language:",
+          sendAlt: "Try sending with one tap", trip: "The Rossi family · Japan", family: "The Rossi family",
+          sendIn: "Thanks for the quote! We'll think it over and let you know.",
+          sendOut: "Hi! Did you get a chance to look at the Japan quote? If you like, I can hold the rooms for a few more days.",
+          sendTodo: "Follow up", sent: "Sent on", sendVia: "Send on", send: "Send with one tap", again: "Try again", now: "now", chHint: "Choose the channel and send:",
+          hi: "Good morning, Laura", date: "Wednesday 20 January", k1: "To follow up", k2: "New inquiries", k3: "Recovered this month", day: "Day",
+          trip2: "Japan, April · 2 adults", edit: "Edit", aiWrote: "Written by AI", aiFilled: "Filled in by AI", newFrom: "New inquiry from", online: "online",
+          reply: "Perfect, let's book it!", won: "Booking recovered", honey: "Honeymoon in the Maldives", newReq: "New inquiry",
+          fName: "Client", fDest: "Destination", fWhen: "When", fPax: "Travellers", fBud: "Budget", fCh: "Channel",
+          vDest: "Japan", vWhen: "April 2027", vPax: "2 adults", vBud: "€6,000", addList: "Add to the list",
+          inbox: "Inbox", mailSubj: "Mediterranean cruise in August", mailBody: "Hello, I'd like a quote for a Mediterranean cruise in August, 2 adults and 2 children. Thanks!", paste: "Paste into Ricontatta",
+          waReq: "Hi! We'd like to go to Japan in April, 2 adults. Budget about €6,000."
+        },
+        probEyebrow: "The problem",
+        probTitle: "Inquiries come in. Bookings go elsewhere.",
+        probs: [
+          { t: "Inquiries spread over three apps", d: "One comes in on WhatsApp, one on Instagram, one by email. To find them, you have to open them all." },
+          { t: "Replies that go out late", d: "While you're on the phone with one client, the other inquiries wait. By the time you reply, they may have asked another agency." },
+          { t: "The follow-up never happens", d: "You send the quote and the client doesn't reply. Days go by, nobody follows up, and the booking goes elsewhere." }
         ],
-        msgLabel: "Ready-to-send message",
-        msg: "Hi! I sent you the quote for Japan a few days ago: have you had a chance to look at it? If you like, I can hold the rooms for a few more days.",
+        solEyebrow: "The solution",
+        solTitle: "Every morning you know who to follow up with. And what to write.",
+        sols: [
+          { t: "All inquiries in one place", d: "Paste the chat or email: the AI fills in name, destination, dates, budget and channel." },
+          { t: "See right away who's waiting", d: "Open today's list: you'll find new inquiries and everyone waiting for a reply." },
+          { t: "No forgotten quotes", d: "Each quote gets its follow-up date. The message is ready: you review it and send it." }
+        ],
         fSub: "Everything is included in every plan, with no add-ons to buy.",
-        fLaunch: "Available at launch",
-        launch: [
-          { t: "Inquiries from every channel", d: "Inquiries you paste from chats and emails. All in one place." },
-          { t: "AI follow-ups", d: "Today's follow-up list and a ready message in your client's language, sent with one tap." }
+        feat: [
+          { t: "Inquiries from chats and emails", pre: "Paste the conversation and ", k: "the AI fills in the inquiry", post: ": name, destination, dates, budget and channel." },
+          { t: "Today's list", pre: "Each quote gets its ", k: "follow-up date", post: ", for example after 1, 3 and 7 days." },
+          { t: "The message, ready to go", pre: "The AI writes the message ", k: "in your client's language", post: ". You review it and decide." },
+          { t: "Send with one tap", pre: "Send it from WhatsApp, Instagram or email, ", k: "from your usual number", post: "." }
         ],
-        fSoon: "Coming after launch, at no extra cost",
+        fSoon: "Future updates at no extra cost",
         soon: ["Client and trip profiles", "Branded quotes and itineraries", "Automatic import of confirmations", "Team tasks and deadlines", "Online payments and card authorizations", "Invoices and commissions", "Itinerary app for your clients", "Agency mini-site", "Group trips", "Sales and earnings reports"],
-        rEyebrow: "The Ricontatta feature",
-        rSub: "Inquiries arrive in three different apps, replies go out late, and after the quote nobody follows up. So bookings go elsewhere. Ricontatta tells you who to follow up with today and what to write.",
+        ibEyebrow: "In short", ibTitle: "Up and running in three steps.",
         steps: [
-          { n: "1", t: "Add the inquiry in seconds", d: "Paste the chat or email: the AI fills in name, destination, dates, budget and channel." },
-          { n: "2", t: "Open the “Follow up today” list", d: "Each quote gets its follow-up date, for example after 1, 3 and 7 days. Nobody gets left behind." },
-          { n: "3", t: "Check the message and send it", d: "The AI writes it in your client's language. You review it and send it with one tap from WhatsApp, Instagram or email, from your usual number." }
+          { n: "1", t: "Paste the inquiry", d: "The AI fills in the client's details." },
+          { n: "2", t: "Open the list", d: "See who to follow up with today." },
+          { n: "3", t: "Send the message", d: "Review it and send it with one tap." }
         ],
         pTitle: "Every feature in every plan. Only your team size changes.",
         billing: "Billing period", monthly: "Monthly", annual: "Yearly · 2 months free",
@@ -403,9 +971,10 @@ class Component extends DCLogic {
         foEyebrow: "Founder offer · first 100 sign-ups",
         foTitle: "Price locked forever, 2 extra months free, and we move your data for you.",
         foSub: "Valid for both plans. Join the waitlist: we'll write to you first at launch.", foCta: "Reserve my spot",
+        revTitle: "What agencies say", revSub: "In the words of people who use Ricontatta.",
         cTitle: "The channels you actually use, for up to 60% less.",
         cSub: "The comparison is for a 5-person agency.",
-        th0: "5-person agency", th2: "Travel advisor suites",
+        th0: "5-person agency", th2: "Other industry suites",
         c: {
           r1: { k: "Monthly billing", u: "€85 a month", o: "$189–245 a month" },
           r2: { k: "Yearly billing", u: "€850 a year, about €70.83 a month", o: "$119–175 a month" },
@@ -414,6 +983,7 @@ class Component extends DCLogic {
           r7: { k: "AI usage", u: "Included, no add-on packs", o: "In some, with monthly limits or only on higher plans" },
           r8: { k: "Language and support", u: "Italian, English, Spanish and German", o: "English only" }
         },
+        cSum: "In short: Ricontatta costs less and works on WhatsApp and Instagram, where your inquiries come in.",
         cNote: "Public prices for 5 users, checked in December 2026 on the websites of leading travel advisor software. Ricontatta prices exclude VAT. Prices may change.",
         kEyebrow: "Do the math", kTitle: "What is a recovered quote worth?", kSub: "Enter your numbers and see right away whether the plan pays for itself.",
         kL1: "Bookings recovered per month", kL2: "Your average earnings per booking (€)", kPh: "For example, your average commission",
@@ -433,36 +1003,71 @@ class Component extends DCLogic {
           { q: "Are there limits on AI usage?", a: "It's included in the price: there are no packs to buy separately." },
           { q: "When will it be available?", a: "We open access on 20 January 2027, waitlist first." }
         ],
-        privacyCap: "Privacy policy"
+        zTitle: "Tomorrow morning, open the list and you already know who to follow up with.",
+        zSub: "We open access on 20 January 2027. Waitlist members get in first.",
+        privacyCap: "Privacy policy", vatLabel: "VAT no.", terms: "Terms and conditions", cookie: "Cookies"
       },
       es: {
-        langLabel: "Idioma", navFun: "Funciones", navPrezzi: "Precios", navConf: "Comparación", navCta: "Únete a la lista de espera",
+        langLabel: "Idioma", navFun: "Funciones", navPrezzi: "Precios", navConf: "Comparación", navCta: "Únete a la lista de espera", menuLbl: "Menú",
         tagline: "Te dice a quién contactar hoy y te prepara el mensaje para WhatsApp, Instagram y email.",
         h1: "Ningún presupuesto se queda sin respuesta.",
-        chips: ["30 días gratis, sin tarjeta", "Hasta 5 usuarios por 85 € al mes", "WhatsApp e Instagram incluidos"],
+        b1: "Cada mañana sabes a quién contactar.",
+        b2: "El mensaje ya está escrito, en el idioma del cliente.",
+        b3: "Lo envías por WhatsApp, Instagram o email, desde tu número.",
         ctaFounder: "Asegura la oferta de fundadores", ctaPrices: "Ver precios",
-        cardTitle: "Hoy en la agencia", example: "Ejemplo",
-        rows: [
-          { n: "Familia R. · Japón, abril", s: "Por recontactar", c: C1, d: "Presupuesto enviado hace 3 días · llegó por WhatsApp" },
-          { n: "Giulia M. · Luna de miel", s: "Nueva solicitud", c: C2, d: "Llegó por Instagram anoche" },
-          { n: "Marco T. · Crucero, agosto", s: "Confirmado", c: C3, d: "" }
+        heroNote: "Inscripción gratuita. Sin spam, te das de baja cuando quieras.",
+        mk: {
+          alt1: "Ricontatta en ordenador y tableta", alt2: "Ricontatta en portátil y móvil", alt3: "Ricontatta en portátil, tableta y móvil",
+          sol: "La solución", funT: "Funciones", funS: "Todo incluido en un único plan",
+          listAlt: "Prueba la lista de hoy", listT: "Por recontactar hoy",
+          rows: [
+            { n: "Familia Rossi", d: "Japón, abril · WhatsApp" },
+            { n: "Giulia M.", d: "Luna de miel · Instagram" },
+            { n: "Marco T.", d: "Crucero, agosto · Email" }
+          ],
+          todo: "Pendiente", done: "Hecho", left: "por recontactar hoy", allDone: "¡Todo hecho por hoy!",
+          next: "Marca el siguiente como hecho", reset: "Empezar de nuevo", listHint: "Toca un cliente en la pantalla o usa el botón.",
+          msgAlt: "Prueba el mensaje en el idioma del cliente", msgT: "Mensaje listo", client: "Sophie · Japón, abril", ready: "Listo para enviar", msgHint: "Elige el idioma del cliente:",
+          sendAlt: "Prueba el envío con un toque", trip: "Familia Rossi · Japón", family: "Familia Rossi",
+          sendIn: "¡Gracias por el presupuesto! Lo pensamos y te decimos algo.",
+          sendOut: "¡Hola! ¿Habéis podido mirar el presupuesto para Japón? Si queréis, os guardo las habitaciones unos días más.",
+          sendTodo: "Por recontactar", sent: "Enviado por", sendVia: "Enviar por", send: "Enviar con un toque", again: "Probar otra vez", now: "ahora", chHint: "Elige el canal y envía:",
+          hi: "Buenos días, Laura", date: "miércoles 20 de enero", k1: "Por recontactar", k2: "Nuevas solicitudes", k3: "Recuperadas este mes", day: "Día",
+          trip2: "Japón, abril · 2 adultos", edit: "Editar", aiWrote: "Escrito por la IA", aiFilled: "Rellenada por la IA", newFrom: "Nueva solicitud por", online: "en línea",
+          reply: "¡Perfecto, confirmamos el viaje!", won: "Reserva recuperada", honey: "Luna de miel en Maldivas", newReq: "Nueva solicitud",
+          fName: "Cliente", fDest: "Destino", fWhen: "Fechas", fPax: "Viajeros", fBud: "Presupuesto", fCh: "Canal",
+          vDest: "Japón", vWhen: "Abril 2027", vPax: "2 adultos", vBud: "6.000 €", addList: "Añadir a la lista",
+          inbox: "Bandeja de entrada", mailSubj: "Crucero por el Mediterráneo en agosto", mailBody: "Hola, quería un presupuesto para un crucero por el Mediterráneo en agosto, 2 adultos y 2 niños. ¡Gracias!", paste: "Pegar en Ricontatta",
+          waReq: "¡Hola! Queremos ir a Japón en abril, 2 adultos. Presupuesto de unos 6.000 €."
+        },
+        probEyebrow: "El problema",
+        probTitle: "Las solicitudes llegan. Las reservas se van a otra parte.",
+        probs: [
+          { t: "Solicitudes repartidas en tres apps", d: "Una llega por WhatsApp, otra por Instagram, otra por email. Para encontrarlas tienes que abrirlas todas." },
+          { t: "Respuestas que salen tarde", d: "Mientras hablas por teléfono con un cliente, las demás solicitudes esperan. Cuando respondes, quizá ya han preguntado a otra agencia." },
+          { t: "El seguimiento se pierde", d: "Envías el presupuesto y el cliente no responde. Pasan los días, nadie le vuelve a escribir y la reserva se va a otra parte." }
         ],
-        msgLabel: "Mensaje listo",
-        msg: "¡Hola! Te envié el presupuesto para Japón hace unos días: ¿has podido verlo? Si quieres, puedo mantener las habitaciones unos días más.",
+        solEyebrow: "La solución",
+        solTitle: "Cada mañana sabes a quién contactar. Y qué escribirle.",
+        sols: [
+          { t: "Todas las solicitudes en un lugar", d: "Pegas el chat o el email: la IA rellena nombre, destino, fechas, presupuesto y canal." },
+          { t: "Ves al momento quién espera", d: "Abres la lista de hoy: encuentras las nuevas solicitudes y a quien espera respuesta." },
+          { t: "Ningún presupuesto olvidado", d: "Cada presupuesto tiene su fecha de seguimiento. El mensaje ya está listo: lo revisas y lo envías." }
+        ],
         fSub: "Todo incluido en cada plan, sin módulos que comprar aparte.",
-        fLaunch: "Disponibles en el lanzamiento",
-        launch: [
-          { t: "Solicitudes de todos los canales", d: "Las solicitudes que pegas desde chats y emails. Todo en un solo lugar." },
-          { t: "Seguimientos con IA", d: "La lista de a quién contactar hoy y el mensaje listo en el idioma del cliente, para enviar con un toque." }
+        feat: [
+          { t: "Solicitudes desde chats y emails", pre: "Pegas la conversación y ", k: "la IA rellena la solicitud", post: ": nombre, destino, fechas, presupuesto y canal." },
+          { t: "La lista de hoy", pre: "Cada presupuesto tiene su ", k: "fecha de seguimiento", post: ", por ejemplo a los 1, 3 y 7 días." },
+          { t: "El mensaje ya listo", pre: "La IA escribe el mensaje ", k: "en el idioma del cliente", post: ". Tú lo revisas y decides." },
+          { t: "Envío con un toque", pre: "Lo envías por WhatsApp, Instagram o email, ", k: "desde tu número de siempre", post: "." }
         ],
-        fSoon: "Llegan después del lanzamiento, sin coste adicional",
+        fSoon: "Actualizaciones futuras sin coste adicional",
         soon: ["Fichas de clientes y viajes", "Presupuestos e itinerarios con tu marca", "Importación automática de confirmaciones", "Tareas y plazos del equipo", "Pagos online y autorizaciones de tarjeta", "Facturas y comisiones", "App con el itinerario para tus clientes", "Minisitio de la agencia", "Viajes en grupo", "Informes de ventas y ganancias"],
-        rEyebrow: "La función Ricontatta",
-        rSub: "Las solicitudes llegan por tres apps distintas, las respuestas salen tarde y, después del presupuesto, nadie hace seguimiento. Así las reservas se van a otra parte. Ricontatta te dice a quién contactar hoy y qué escribirle.",
+        ibEyebrow: "En resumen", ibTitle: "Empiezas enseguida, en tres pasos.",
         steps: [
-          { n: "1", t: "Añade la solicitud en un momento", d: "Pegas el chat o el email: la IA rellena nombre, destino, fechas, presupuesto y canal." },
-          { n: "2", t: "Abre la lista «Por recontactar hoy»", d: "Cada presupuesto tiene su fecha de seguimiento, por ejemplo a los 1, 3 y 7 días. Nadie se queda atrás." },
-          { n: "3", t: "Revisa el mensaje y envíalo", d: "La IA lo escribe en el idioma del cliente. Lo revisas y lo envías con un toque desde WhatsApp, Instagram o email, desde tu número de siempre." }
+          { n: "1", t: "Pegas la solicitud", d: "La IA rellena los datos del cliente." },
+          { n: "2", t: "Abres la lista", d: "Ves a quién contactar hoy." },
+          { n: "3", t: "Envías el mensaje", d: "Lo revisas y lo mandas con un toque." }
         ],
         pTitle: "Todas las funciones en cada plan. Solo cambia cuántos sois.",
         billing: "Periodo de facturación", monthly: "Mensual", annual: "Anual · 2 meses gratis",
@@ -479,9 +1084,10 @@ class Component extends DCLogic {
         foEyebrow: "Oferta de fundadores · primeros 100 inscritos",
         foTitle: "Precio bloqueado para siempre, 2 meses gratis más y nosotros trasladamos tus datos.",
         foSub: "Válida para ambos planes. Únete a la lista de espera: en el lanzamiento te escribimos primero.", foCta: "Reserva mi plaza",
+        revTitle: "Lo que dicen las agencias", revSub: "Las palabras de quien usa Ricontatta.",
         cTitle: "Los canales que de verdad usas, hasta un 60% más barato.",
         cSub: "La comparación es para una agencia de 5 personas.",
-        th0: "Agencia de 5 personas", th2: "Software para agentes de viaje",
+        th0: "Agencia de 5 personas", th2: "Otras suites del sector",
         c: {
           r1: { k: "Pago mensual", u: "85 € al mes", o: "189–245 $ al mes" },
           r2: { k: "Pago anual", u: "850 € al año, unos 70,83 € al mes", o: "119–175 $ al mes" },
@@ -490,6 +1096,7 @@ class Component extends DCLogic {
           r7: { k: "Uso de la IA", u: "Incluido, sin paquetes aparte", o: "En algunos, con límites mensuales o solo en planes superiores" },
           r8: { k: "Idioma y soporte", u: "Italiano, inglés, español y alemán", o: "Solo inglés" }
         },
+        cSum: "En resumen: Ricontatta cuesta menos y funciona con WhatsApp e Instagram, por donde llegan tus solicitudes.",
         cNote: "Precios públicos para 5 usuarios, consultados en diciembre de 2026 en las webs de los principales programas para agentes de viaje. Precios de Ricontatta sin IVA. Los precios pueden cambiar.",
         kEyebrow: "Haz tus cuentas", kTitle: "¿Cuánto vale un presupuesto recuperado?", kSub: "Introduce tus números y comprueba al momento si el plan se paga solo.",
         kL1: "Reservas recuperadas al mes", kL2: "Tu ganancia media por reserva (€)", kPh: "Por ejemplo, tu comisión media",
@@ -509,36 +1116,71 @@ class Component extends DCLogic {
           { q: "¿La IA tiene límites de uso?", a: "Está incluida en el precio: no hay paquetes que comprar aparte." },
           { q: "¿Cuándo estará disponible?", a: "Abrimos el acceso el 20 de enero de 2027, primero a quien esté en la lista de espera." }
         ],
-        privacyCap: "Política de privacidad"
+        zTitle: "Mañana por la mañana abres la lista y ya sabes a quién contactar.",
+        zSub: "Abrimos el acceso el 20 de enero de 2027. Quien esté en la lista de espera entra primero.",
+        privacyCap: "Política de privacidad", vatLabel: "NIF-IVA", terms: "Términos y condiciones", cookie: "Cookies"
       },
       de: {
-        langLabel: "Sprache", navFun: "Funktionen", navPrezzi: "Preise", navConf: "Vergleich", navCta: "Auf die Warteliste",
+        langLabel: "Sprache", navFun: "Funktionen", navPrezzi: "Preise", navConf: "Vergleich", navCta: "Auf die Warteliste", menuLbl: "Menü",
         tagline: "Zeigt Ihnen, wen Sie heute kontaktieren sollten, und bereitet die Nachricht für WhatsApp, Instagram und E-Mail vor.",
         h1: "Kein Angebot bleibt unbeantwortet.",
-        chips: ["30 Tage gratis, ohne Kreditkarte", "Bis zu 5 Nutzer für 85 € im Monat", "WhatsApp und Instagram inklusive"],
+        b1: "Jeden Morgen wissen Sie, bei wem Sie nachfassen.",
+        b2: "Die Nachricht ist schon geschrieben, in der Sprache des Kunden.",
+        b3: "Sie senden sie über WhatsApp, Instagram oder E-Mail, von Ihrer Nummer.",
         ctaFounder: "Gründerangebot sichern", ctaPrices: "Preise ansehen",
-        cardTitle: "Heute im Reisebüro", example: "Beispiel",
-        rows: [
-          { n: "Familie R. · Japan, April", s: "Nachfassen", c: C1, d: "Angebot vor 3 Tagen gesendet · kam über WhatsApp" },
-          { n: "Giulia M. · Hochzeitsreise", s: "Neue Anfrage", c: C2, d: "Gestern Abend über Instagram" },
-          { n: "Marco T. · Kreuzfahrt, August", s: "Bestätigt", c: C3, d: "" }
+        heroNote: "Anmeldung kostenlos. Kein Spam, Abmeldung jederzeit.",
+        mk: {
+          alt1: "Ricontatta auf Computer und Tablet", alt2: "Ricontatta auf Laptop und Handy", alt3: "Ricontatta auf Laptop, Tablet und Handy",
+          sol: "Die Lösung", funT: "Funktionen", funS: "Alles inklusive in einem einzigen Tarif",
+          listAlt: "Die Liste von heute ausprobieren", listT: "Heute nachfassen",
+          rows: [
+            { n: "Familie Rossi", d: "Japan, April · WhatsApp" },
+            { n: "Giulia M.", d: "Hochzeitsreise · Instagram" },
+            { n: "Marco T.", d: "Kreuzfahrt, August · E-Mail" }
+          ],
+          todo: "Offen", done: "Erledigt", left: "heute nachzufassen", allDone: "Für heute alles erledigt!",
+          next: "Nächsten als erledigt markieren", reset: "Neu starten", listHint: "Tippen Sie auf dem Bildschirm auf einen Kunden oder nutzen Sie die Schaltfläche.",
+          msgAlt: "Die Nachricht in der Sprache des Kunden ausprobieren", msgT: "Fertige Nachricht", client: "Sophie · Japan, April", ready: "Bereit zum Senden", msgHint: "Wählen Sie die Sprache des Kunden:",
+          sendAlt: "Senden mit einem Tipp ausprobieren", trip: "Familie Rossi · Japan", family: "Familie Rossi",
+          sendIn: "Danke für das Angebot! Wir überlegen es uns und melden uns.",
+          sendOut: "Hallo! Konnten Sie sich das Angebot für Japan schon ansehen? Wenn Sie möchten, halte ich die Zimmer noch ein paar Tage frei.",
+          sendTodo: "Nachfassen", sent: "Gesendet über", sendVia: "Senden über", send: "Mit einem Tipp senden", again: "Noch einmal", now: "jetzt", chHint: "Wählen Sie den Kanal und senden Sie:",
+          hi: "Guten Morgen, Laura", date: "Mittwoch, 20. Januar", k1: "Nachfassen", k2: "Neue Anfragen", k3: "Diesen Monat gerettet", day: "Tag",
+          trip2: "Japan, April · 2 Erwachsene", edit: "Bearbeiten", aiWrote: "Von der KI geschrieben", aiFilled: "Von der KI ausgefüllt", newFrom: "Neue Anfrage über", online: "online",
+          reply: "Perfekt, wir buchen die Reise!", won: "Buchung zurückgewonnen", honey: "Hochzeitsreise auf die Malediven", newReq: "Neue Anfrage",
+          fName: "Kunde", fDest: "Reiseziel", fWhen: "Zeitraum", fPax: "Personen", fBud: "Budget", fCh: "Kanal",
+          vDest: "Japan", vWhen: "April 2027", vPax: "2 Erwachsene", vBud: "6.000 €", addList: "Zur Liste hinzufügen",
+          inbox: "Posteingang", mailSubj: "Mittelmeer-Kreuzfahrt im August", mailBody: "Guten Tag, ich hätte gern ein Angebot für eine Mittelmeer-Kreuzfahrt im August, 2 Erwachsene und 2 Kinder. Danke!", paste: "In Ricontatta einfügen",
+          waReq: "Hallo! Wir möchten im April nach Japan, 2 Erwachsene. Budget etwa 6.000 €."
+        },
+        probEyebrow: "Das Problem",
+        probTitle: "Die Anfragen kommen. Die Buchungen gehen woandershin.",
+        probs: [
+          { t: "Anfragen in drei Apps verteilt", d: "Eine kommt über WhatsApp, eine über Instagram, eine per E-Mail. Um sie zu finden, müssen Sie alle öffnen." },
+          { t: "Antworten, die zu spät rausgehen", d: "Während Sie mit einem Kunden telefonieren, warten die anderen Anfragen. Wenn Sie antworten, haben sie vielleicht schon ein anderes Reisebüro gefragt." },
+          { t: "Das Nachfassen fällt weg", d: "Sie senden das Angebot, und der Kunde antwortet nicht. Die Tage vergehen, niemand meldet sich, und die Buchung geht woandershin." }
         ],
-        msgLabel: "Nachricht bereit",
-        msg: "Hallo! Ich habe Ihnen vor ein paar Tagen das Angebot für Japan geschickt: Hatten Sie schon Gelegenheit, es sich anzusehen? Wenn Sie möchten, halte ich die Zimmer noch ein paar Tage für Sie frei.",
+        solEyebrow: "Die Lösung",
+        solTitle: "Jeden Morgen wissen Sie, bei wem Sie nachfassen. Und was Sie schreiben.",
+        sols: [
+          { t: "Alle Anfragen an einem Ort", d: "Chat oder E-Mail einfügen: Die KI füllt Name, Ziel, Reisedaten, Budget und Kanal aus." },
+          { t: "Sofort sehen, wer wartet", d: "Öffnen Sie die Liste von heute: Dort finden Sie neue Anfragen und alle, die auf eine Antwort warten." },
+          { t: "Kein Angebot wird vergessen", d: "Jedes Angebot erhält sein Nachfassdatum. Die Nachricht ist fertig: Sie prüfen sie und senden sie." }
+        ],
         fSub: "Alles in jedem Tarif enthalten, ohne Module, die man extra kaufen muss.",
-        fLaunch: "Zum Start verfügbar",
-        launch: [
-          { t: "Anfragen aus allen Kanälen", d: "Anfragen, die Sie aus Chats und E-Mails einfügen. Alles an einem Ort." },
-          { t: "Nachfassen mit KI", d: "Die Liste, wen Sie heute kontaktieren sollten, und die fertige Nachricht in der Sprache des Kunden, mit einem Tipp versendet." }
+        feat: [
+          { t: "Anfragen aus Chats und E-Mails", pre: "Sie fügen das Gespräch ein, und ", k: "die KI füllt die Anfrage aus", post: ": Name, Ziel, Reisedaten, Budget und Kanal." },
+          { t: "Die Liste von heute", pre: "Jedes Angebot erhält sein ", k: "Nachfassdatum", post: ", zum Beispiel nach 1, 3 und 7 Tagen." },
+          { t: "Die fertige Nachricht", pre: "Die KI schreibt die Nachricht ", k: "in der Sprache des Kunden", post: ". Sie prüfen sie und entscheiden." },
+          { t: "Senden mit einem Tipp", pre: "Sie senden sie über WhatsApp, Instagram oder E-Mail, ", k: "von Ihrer gewohnten Nummer", post: "." }
         ],
-        fSoon: "Kommt nach dem Start, ohne Aufpreis",
+        fSoon: "Künftige Updates ohne Aufpreis",
         soon: ["Kunden- und Reiseprofile", "Angebote und Reisepläne mit Ihrem Logo", "Automatischer Import von Buchungsbestätigungen", "Aufgaben und Fristen im Team", "Online-Zahlungen und Kreditkartenautorisierungen", "Rechnungen und Provisionen", "Reiseplan-App für Ihre Kunden", "Mini-Website für Ihr Reisebüro", "Gruppenreisen", "Berichte zu Umsatz und Einnahmen"],
-        rEyebrow: "Die Funktion Ricontatta",
-        rSub: "Anfragen kommen über drei verschiedene Apps, Antworten gehen zu spät raus, und nach dem Angebot fasst niemand nach. So gehen Buchungen woandershin. Ricontatta zeigt Ihnen, wen Sie heute kontaktieren sollten und was Sie schreiben können.",
+        ibEyebrow: "Kurz gesagt", ibTitle: "In drei Schritten startklar.",
         steps: [
-          { n: "1", t: "Anfrage im Handumdrehen erfassen", d: "Chat oder E-Mail einfügen: Die KI füllt Name, Ziel, Reisedaten, Budget und Kanal aus." },
-          { n: "2", t: "Die Liste „Heute nachfassen“ öffnen", d: "Jedes Angebot erhält sein Nachfassdatum, zum Beispiel nach 1, 3 und 7 Tagen. Niemand wird vergessen." },
-          { n: "3", t: "Nachricht prüfen und senden", d: "Die KI schreibt sie in der Sprache des Kunden. Sie lesen sie und senden sie mit einem Tipp über WhatsApp, Instagram oder E-Mail, von Ihrer gewohnten Nummer." }
+          { n: "1", t: "Anfrage einfügen", d: "Die KI füllt die Kundendaten aus." },
+          { n: "2", t: "Liste öffnen", d: "Sie sehen, bei wem Sie heute nachfassen." },
+          { n: "3", t: "Nachricht senden", d: "Prüfen und mit einem Tipp senden." }
         ],
         pTitle: "Alle Funktionen in jedem Tarif. Nur die Teamgröße ändert sich.",
         billing: "Abrechnungszeitraum", monthly: "Monatlich", annual: "Jährlich · 2 Monate gratis",
@@ -555,9 +1197,10 @@ class Component extends DCLogic {
         foEyebrow: "Gründerangebot · die ersten 100 Anmeldungen",
         foTitle: "Preis für immer fixiert, 2 Monate extra gratis, und wir übernehmen den Umzug Ihrer Daten.",
         foSub: "Gilt für beide Tarife. Tragen Sie sich in die Warteliste ein: Zum Start schreiben wir Ihnen zuerst.", foCta: "Platz reservieren",
+        revTitle: "Was Reisebüros sagen", revSub: "In den Worten derer, die Ricontatta nutzen.",
         cTitle: "Die Kanäle, die Sie wirklich nutzen, bis zu 60 % günstiger.",
         cSub: "Der Vergleich gilt für ein Reisebüro mit 5 Personen.",
-        th0: "Reisebüro mit 5 Personen", th2: "Software für Reiseberater",
+        th0: "Reisebüro mit 5 Personen", th2: "Andere Branchenlösungen",
         c: {
           r1: { k: "Monatliche Zahlung", u: "85 € im Monat", o: "189–245 $ im Monat" },
           r2: { k: "Jährliche Zahlung", u: "850 € im Jahr, rund 70,83 € im Monat", o: "119–175 $ im Monat" },
@@ -566,6 +1209,7 @@ class Component extends DCLogic {
           r7: { k: "KI-Nutzung", u: "Inklusive, ohne Zusatzpakete", o: "Bei manchen mit Monatslimits oder nur in höheren Tarifen" },
           r8: { k: "Sprache und Support", u: "Italienisch, Englisch, Spanisch und Deutsch", o: "Nur Englisch" }
         },
+        cSum: "Kurz gesagt: Ricontatta kostet weniger und arbeitet mit WhatsApp und Instagram, wo Ihre Anfragen ankommen.",
         cNote: "Öffentliche Preise für 5 Nutzer, im Dezember 2026 auf den Websites führender Software für Reiseberater erhoben. Preise von Ricontatta zzgl. MwSt. Preise können sich ändern.",
         kEyebrow: "Rechnen Sie selbst", kTitle: "Was ist ein zurückgewonnenes Angebot wert?", kSub: "Geben Sie Ihre Zahlen ein und sehen Sie sofort, ob sich der Tarif rechnet.",
         kL1: "Zurückgewonnene Buchungen pro Monat", kL2: "Ihr durchschnittlicher Verdienst pro Buchung (€)", kPh: "Zum Beispiel Ihre durchschnittliche Provision",
@@ -585,8 +1229,59 @@ class Component extends DCLogic {
           { q: "Gibt es Limits bei der KI-Nutzung?", a: "Sie ist im Preis enthalten: Es gibt keine Pakete, die man extra kaufen muss." },
           { q: "Wann ist es verfügbar?", a: "Wir öffnen den Zugang am 20. Januar 2027, zuerst für alle auf der Warteliste." }
         ],
-        privacyCap: "Datenschutzerklärung"
+        zTitle: "Morgen früh öffnen Sie die Liste und wissen schon, bei wem Sie nachfassen.",
+        zSub: "Wir öffnen den Zugang am 20. Januar 2027. Wer auf der Warteliste steht, ist zuerst dabei.",
+        privacyCap: "Datenschutzerklärung", vatLabel: "USt-IdNr.", terms: "AGB", cookie: "Cookies"
       }
+    };
+  }
+  mockVals(s, mk) {
+    // 1) La lista di oggi: si tocca un cliente per segnarlo come ricontattato
+    const done = s.mkDone || [false, false, false];
+    const left = done.filter((d) => !d).length;
+    const toggleRow = (i) => { const d = (this.state.mkDone || [false, false, false]).slice(); d[i] = !d[i]; this.setState({ mkDone: d }); };
+    // 2) Il messaggio già pronto: si sceglie la lingua del cliente
+    const msg = MK_MSGS.find((x) => x.c === s.mkLang) || MK_MSGS[1];
+    // 3) Invio con un tap: si sceglie il canale e si invia
+    const chI = s.mkCh || 0;
+    const ch = MK_CHANNELS[chI];
+    const sentMk = !!s.mkSent;
+    // Clienti di esempio: iniziale, colore dell'avatar, canale e giorno di ricontatto
+    const meta = [{ ini: 'R', av: '#C4622D', ch: 'wa', day: 3 }, { ini: 'G', av: '#8134AF', ch: 'ig', day: 1 }, { ini: 'M', av: '#2F6FD8', ch: 'em', day: 7 }];
+    return {
+      mkStatic: mk.rows.map((r, i) => ({ n: r.n, d: r.d, ini: meta[i].ini, av: meta[i].av, ch: meta[i].ch, day: mk.day + ' ' + meta[i].day, selCls: i === 0 ? 'lrow sel' : 'lrow' })),
+      mkRows: mk.rows.map((r, i) => ({ n: r.n, d: r.d, ini: meta[i].ini, av: meta[i].av, ch: meta[i].ch, day: mk.day + ' ' + meta[i].day, st: done[i] ? mk.done : mk.todo, cls: done[i] ? 'mk-row on' : 'mk-row', toggle: () => toggleRow(i) })),
+      mkLeft: String(left),
+      mkPct: String(Math.round((3 - left) / 3 * 100)),
+      mkLeftShow: left > 0 ? 'flex' : 'none',
+      mkAllShow: left > 0 ? 'none' : 'flex',
+      mkNextLbl: left > 0 ? mk.next : mk.reset,
+      mkNext: () => {
+        const d = (this.state.mkDone || [false, false, false]).slice();
+        const i = d.indexOf(false);
+        if (i < 0) this.setState({ mkDone: [false, false, false] });
+        else { d[i] = true; this.setState({ mkDone: d }); }
+      },
+      mkLangs: MK_MSGS.map((x) => {
+        const on = x === msg;
+        return { c: x.c.toUpperCase(), l: x.l, pressed: on ? 'true' : 'false', cls: on ? 'mk-chip on' : 'mk-chip', scls: on ? 'lc on' : 'lc', pick: () => this.setState({ mkLang: x.c }) };
+      }),
+      mkMsg: msg.m,
+      mkMsgIn: msg.i,
+      mkMsgLang: msg.l,
+      mkMsgCode: msg.c,
+      mkChans: MK_CHANNELS.map((x, i) => ({ l: x.l, pressed: i === chI ? 'true' : 'false', cls: i === chI ? 'mk-chip on' : 'mk-chip', pick: () => this.setState({ mkCh: i, mkSent: false }) })),
+      mkChName: ch.l,
+      mkChCol: ch.col,
+      mkChBg: ch.bg,
+      mkOutShow: sentMk ? 'flex' : 'none',
+      mkDraft: sentMk ? '' : mk.sendOut,
+      mkStatus: sentMk ? mk.sent + ' ' + ch.l : mk.sendTodo,
+      mkStBg: sentMk ? '#DCEDE8' : '#F6E6D6',
+      mkStFg: sentMk ? '#0B4F44' : '#8A4B14',
+      mkScreenBtn: sentMk ? '✓ ' + mk.sent + ' ' + ch.l : mk.sendVia + ' ' + ch.l,
+      mkSendLbl: sentMk ? mk.again : mk.send,
+      mkSend: () => this.setState({ mkSent: !this.state.mkSent })
     };
   }
   renderVals() {
@@ -610,11 +1305,46 @@ class Component extends DCLogic {
     const consM = { 1: 35, 2: 45, 3: 55, 4: 65 }[users];
     const consY = consM * 10;
     const eq = money((consY / 12).toLocaleString(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+    const todo = '[DA COMPLETARE]';
     return {
       t: t,
       lang: lang,
       setLang: (e) => this.setState({ lang: e.target.value }),
       accent: this.props.accent ?? '#0E6B5C',
+      // Menu: a tendina sotto i 1024 px
+      menuCls: s.menu ? 'nav-links open' : 'nav-links',
+      menuExp: s.menu ? 'true' : 'false',
+      iconOpen: s.menu ? 'none' : 'block',
+      iconClose: s.menu ? 'block' : 'none',
+      toggleMenu: () => this.setState({ menu: !this.state.menu }),
+      // Menu aperto (telefono): lo chiude e poi scorre alla sezione. Chiuderlo ridisegna la
+      // pagina, che interromperebbe lo scorrimento normale del link, quindi lo faccio qui.
+      closeMenu: (e) => {
+        if (!this.state.menu) return;
+        const href = e.currentTarget.getAttribute('href');
+        e.preventDefault();
+        this.setState({ menu: false });
+        const target = document.querySelector(href);
+        if (target) target.scrollIntoView();
+        history.pushState(null, '', href);
+      },
+      // Mockup interattivi della sezione Funzioni
+      ...this.mockVals(s, t.mk),
+      // Domande frequenti: se ne apre una alla volta.
+      faqItems: t.faq.map((q, i) => {
+        const open = s.faq === i;
+        return { q: q.q, a: q.a, exp: open ? 'true' : 'false', disp: open ? 'block' : 'none', rot: open ? '180deg' : '0deg', toggle: () => this.setState({ faq: this.state.faq === i ? -1 : i }) };
+      }),
+      reviewSlots: [1, 2, 3],
+      legalCompany: LEGAL.company || todo,
+      legalVat: LEGAL.vat || todo,
+      legalEmail: LEGAL.email,
+      mailto: 'mailto:' + LEGAL.email,
+      hasEmail: !!LEGAL.email,
+      noEmail: !LEGAL.email,
+      termsUrl: LEGAL.termsUrl,
+      hasTerms: !!LEGAL.termsUrl,
+      noTerms: !LEGAL.termsUrl,
       sent: sent,
       notSent: !sent,
       isMonthly: annual ? 'false' : 'true',
@@ -723,8 +1453,30 @@ function render() {
     if (typeof fn === 'function') el.addEventListener(ev, fn);
   });
   if (active) { const el = document.getElementById(active); if (el) el.focus(); }
+  watchMocks();
+}
+// Le notifiche e i campi dei mockup entrano con un'animazione quando arrivano sullo schermo,
+// una volta sola: dopo, i ridisegni della pagina non la ripetono.
+const mkSeen = new Set();
+const mkObs = 'IntersectionObserver' in window ? new IntersectionObserver((entries) => entries.forEach((e) => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add('in');
+  mkObs.unobserve(e.target);
+  const id = e.target.dataset.mk;
+  setTimeout(() => mkSeen.add(id), 2500);
+}), { threshold: 0.3 }) : null;
+function watchMocks() {
+  ROOT.querySelectorAll('.mock[data-mk]').forEach((m) => {
+    if (mkSeen.has(m.dataset.mk)) m.classList.add('seen');
+    else if (mkObs) mkObs.observe(m);
+    else m.classList.add('in');
+  });
 }
 render();
+// Esc chiude il menu a tendina e riporta il fuoco sul pulsante del menu.
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && comp.state.menu) { comp.setState({ menu: false }); const b = document.getElementById('menu-btn'); if (b) b.focus(); }
+});
 
 </script>
 </body>
