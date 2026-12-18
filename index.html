@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- iubenda: banner dei cookie e consenso. Deve restare il primo script della pagina. -->
+<script type="text/javascript" src="https://embeds.iubenda.com/widgets/be2e5313-b002-4b74-b6b6-925950002bfb.js"></script>
 <title>Ricontatta – Nessun preventivo resta senza risposta</title>
 <meta name="description" content="Ti dice chi ricontattare oggi e ti prepara il messaggio su WhatsApp, Instagram ed email. Per agenzie e consulenti di viaggio.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%230E6B5C'/%3E%3Cg transform='translate(8 8) scale(.8333)' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 12a8 8 0 1 1-3.2-6.4'/%3E%3Cpath d='M21 4v5h-5'/%3E%3C/g%3E%3C/svg%3E">
@@ -14,8 +16,10 @@
      <meta property="og:image" content="INDIRIZZO-COMPLETO-DEL-SITO/immagini/hero.png"> -->
 
 <!-- ===== Spazio per Meta Pixel e Google Analytics =====
-     Prima di incollarli: aggiorna l'informativa privacy e aggiungi un banner
-     per il consenso ai cookie (oggi la pagina non usa cookie). -->
+     Il banner per il consenso ai cookie è quello di iubenda (script in cima alla pagina).
+     Prima di incollarli: aggiorna l'informativa privacy e fai in modo che partano solo
+     dopo il consenso (blocco preventivo di iubenda: type="text/plain",
+     class="_iub_cs_activate" e data-iub-purposes sullo script). -->
 <!-- Meta Pixel: incolla qui -->
 <!-- Google Analytics: incolla qui -->
 
@@ -114,7 +118,7 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid 
 @keyframes mkfade{from{opacity:.2}to{opacity:1}}
 @keyframes mkread{to{color:#2F7BD8}}
 /* Luce di sfondo e ombra a terra */
-.mock::before{content:"";position:absolute;inset:-8% -6% -4%;z-index:-1;background:radial-gradient(closest-side,rgba(14,107,92,.2),rgba(14,107,92,0));pointer-events:none}
+.mock::before{content:"";position:absolute;inset:-8% -2% -4%;z-index:-1;background:radial-gradient(closest-side,rgba(14,107,92,.2),rgba(14,107,92,0));pointer-events:none}
 .mock.on-dark::before{background:radial-gradient(closest-side,rgba(159,214,202,.2),rgba(159,214,202,0))}
 .mock .gshadow{position:absolute;z-index:-1;height:3cqw;border-radius:50%;background:radial-gradient(closest-side,rgba(19,33,28,.38),rgba(19,33,28,0))}
 .mock.on-dark .gshadow{background:radial-gradient(closest-side,rgba(0,0,0,.65),rgba(0,0,0,0))}
